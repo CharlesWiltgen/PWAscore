@@ -204,7 +204,17 @@ if (import.meta.client) {
  * a user action writes it, and the restore stays free to finish its job.
  */
 function toggleShowExperimental(): void {
+  const wasAllExpanded = isAllExpanded.value
   showExperimental.value = !showExperimental.value
+
+  // If Expand All was active, newly revealed experimental categories should be
+  // open too; otherwise revealing them would silently turn the all-expanded
+  // state off.
+  if (wasAllExpanded && showExperimental.value) {
+    openGroups.value = pwaFeatures.map(group => group.id)
+    openCategories.value = [...enabledCategoryIds.value]
+  }
+
   const query = { ...route.query }
   if (showExperimental.value) {
     query.showExperimental = 'true'

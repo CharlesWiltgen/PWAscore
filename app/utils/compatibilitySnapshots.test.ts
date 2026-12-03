@@ -242,7 +242,7 @@ describe('buildCompatibilitySnapshots', () => {
     ).toThrow(/caniuse/i)
   })
 
-  test('throws when a required BCD browser has no releases', () => {
+  test('reports a required BCD browser with no releases as missing', () => {
     const bcd = makeBcd()
     delete (bcd.browsers as Record<string, unknown>).safari_ios
 

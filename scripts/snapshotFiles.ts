@@ -14,15 +14,16 @@ export type SnapshotWriteResult = 'written' | 'unchanged'
 export function writeImmutableSnapshot(
   path: string,
   body: string,
-  label: string
+  label: string,
+  versionConstant: string
 ): SnapshotWriteResult {
   if (existsSync(path)) {
     if (readFileSync(path, 'utf8') === body) return 'unchanged'
 
     throw new Error(
       `${label} snapshot content changed for ${path}. `
-      + `Bump the matching CACHE_VERSION (${label}) so the immutable filename `
-      + 'changes, then regenerate.'
+      + `Bump ${versionConstant} so the immutable filename changes, then `
+      + 'regenerate.'
     )
   }
 

@@ -97,9 +97,15 @@ async function main(): Promise<void> {
   const canIUseResult = writeImmutableSnapshot(
     canIUsePath,
     canIUseBody,
-    'caniuse'
+    'caniuse',
+    'CACHE_VERSION'
   )
-  const bcdResult = writeImmutableSnapshot(bcdPath, bcdBody, 'MDN BCD')
+  const bcdResult = writeImmutableSnapshot(
+    bcdPath,
+    bcdBody,
+    'MDN BCD',
+    'MDN_BCD_CACHE_VERSION'
+  )
 
   console.log(
     `caniuse: ${(canIUseBody.length / 1024).toFixed(1)} KiB raw, `

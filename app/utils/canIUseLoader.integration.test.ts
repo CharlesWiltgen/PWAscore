@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { usePWAFeatures } from '../composables/usePWAFeatures'
 import {
-  CANIUSE_URL,
+  LIVE_CANIUSE_URL,
   MDN_BCD_URL,
   UNIVERSALLY_SUPPORTED_FEATURES
 } from './compatibilityData'
@@ -23,7 +23,7 @@ describe.skipIf(runIntegration !== '1')(
       { timeout: 30000 },
       async () => {
         // Fetch CanIUse data from GitHub
-        const response = await fetch(CANIUSE_URL)
+        const response = await fetch(LIVE_CANIUSE_URL)
         expect(response.ok).toBe(true)
 
         const canIUseData = await response.json()

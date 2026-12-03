@@ -32,8 +32,8 @@ export default defineNuxtConfig({
     }
   },
 
-  // Generated data snapshots are content-named; the version segment changes
-  // whenever the bytes do (the generator refuses an in-place overwrite).
+  // Generated data snapshots are versioned with the pinned caniuse commit /
+  // BCD version and served immutable (the generator refuses an in-place overwrite).
   routeRules: {
     '/data/**': {
       headers: {

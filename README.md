@@ -38,15 +38,16 @@ scripts/
 
 1. PWA features defined in `app/data/pwa-features.json`
 2. CanIUse IDs and MDN BCD paths mapped to each feature
-3. `pnpm run generate-data-snapshots` downloads the pinned upstream payloads, prunes them to exactly the referenced data, and writes same-origin `public/data/*.json`; the build fails if any reference does not resolve
+3. `pnpm run generate-data-snapshots` downloads the pinned caniuse commit and BCD release, prunes them to exactly the referenced data, and writes same-origin `public/data/*.json`; the build fails if any reference does not resolve
 4. The browser fetches those snapshots (versioned, immutable filenames) and `useBrowserSupport` caches them in memory
 5. `useBrowserScore` calculates weighted scores
 
 **Caching Strategy:**
 
-- Same-origin snapshots, pinned by filename with `Cache-Control: immutable`
+- Same-origin snapshots whose filenames carry the pinned caniuse commit and BCD version, served with `Cache-Control: immutable`
 - In-memory cache for the current session
-- `pnpm run update-caniuse` regenerates the snapshots and score history; the generator refuses to replace an immutable filename with different bytes, so the version segment must move
+- `pnpm run update-caniuse` regenerates the snapshots and score history; the generator refuses to replace an immutable filename with different bytes, so the pin/cache-version segment must move
+- The weekly live-data workflow checks the mutable caniuse branch separately; runtime never sees it
 
 ### Scoring System
 

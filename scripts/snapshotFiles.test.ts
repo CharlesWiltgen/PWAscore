@@ -19,7 +19,7 @@ describe('writeImmutableSnapshot', () => {
   test('writes a new snapshot once', () => {
     const path = join(dir, 'caniuse-v1.json')
 
-    expect(writeImmutableSnapshot(path, '{"a":1}\n', 'caniuse')).toBe('written')
+    expect(writeImmutableSnapshot(path, '{"a":1}\n', 'caniuse', 'CACHE_VERSION')).toBe('written')
     expect(readFileSync(path, 'utf8')).toBe('{"a":1}\n')
   })
 
@@ -27,7 +27,7 @@ describe('writeImmutableSnapshot', () => {
     const path = join(dir, 'caniuse-v1.json')
     writeFileSync(path, '{"a":1}\n', 'utf8')
 
-    expect(writeImmutableSnapshot(path, '{"a":1}\n', 'caniuse')).toBe(
+    expect(writeImmutableSnapshot(path, '{"a":1}\n', 'caniuse', 'CACHE_VERSION')).toBe(
       'unchanged'
     )
     expect(readFileSync(path, 'utf8')).toBe('{"a":1}\n')
@@ -38,7 +38,7 @@ describe('writeImmutableSnapshot', () => {
     writeFileSync(path, '{"a":1}\n', 'utf8')
 
     expect(() =>
-      writeImmutableSnapshot(path, '{"a":2}\n', 'caniuse')
+      writeImmutableSnapshot(path, '{"a":2}\n', 'caniuse', 'CACHE_VERSION')
     ).toThrow(/bump .*CACHE_VERSION/i)
     expect(readFileSync(path, 'utf8')).toBe('{"a":1}\n')
   })

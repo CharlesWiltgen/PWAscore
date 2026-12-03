@@ -1,0 +1,2604 @@
+{
+  "browserVersions": {
+    "chrome": "158",
+    "firefox": "161",
+    "safari": "27.2"
+  },
+  "releasesByBrowser": {
+    "chrome_android": [
+      {
+        "version": "151",
+        "releaseDate": "2026-07-28",
+        "channel": "released"
+      },
+      {
+        "version": "152",
+        "releaseDate": "2026-08-25",
+        "channel": "released"
+      },
+      {
+        "version": "153",
+        "releaseDate": "2026-09-08",
+        "channel": "released"
+      },
+      {
+        "version": "154",
+        "releaseDate": "2026-09-22",
+        "channel": "released"
+      },
+      {
+        "version": "155",
+        "releaseDate": "2026-10-06",
+        "channel": "released"
+      },
+      {
+        "version": "156",
+        "releaseDate": "2026-10-20",
+        "channel": "released"
+      },
+      {
+        "version": "157",
+        "releaseDate": "2026-11-03",
+        "channel": "released"
+      },
+      {
+        "version": "158",
+        "releaseDate": "2026-11-17",
+        "channel": "current"
+      },
+      {
+        "version": "159",
+        "releaseDate": "2026-12-08",
+        "channel": "beta"
+      },
+      {
+        "version": "160",
+        "releaseDate": "2027-01-05",
+        "channel": "beta"
+      },
+      {
+        "version": "161",
+        "releaseDate": null,
+        "channel": "beta"
+      }
+    ],
+    "firefox_android": [
+      {
+        "version": "154",
+        "releaseDate": "2026-08-18",
+        "channel": "released"
+      },
+      {
+        "version": "155",
+        "releaseDate": "2026-09-01",
+        "channel": "released"
+      },
+      {
+        "version": "156",
+        "releaseDate": "2026-09-15",
+        "channel": "released"
+      },
+      {
+        "version": "157",
+        "releaseDate": "2026-09-29",
+        "channel": "released"
+      },
+      {
+        "version": "158",
+        "releaseDate": "2026-10-13",
+        "channel": "released"
+      },
+      {
+        "version": "159",
+        "releaseDate": "2026-10-27",
+        "channel": "released"
+      },
+      {
+        "version": "160",
+        "releaseDate": "2026-11-10",
+        "channel": "released"
+      },
+      {
+        "version": "161",
+        "releaseDate": "2026-11-24",
+        "channel": "current"
+      },
+      {
+        "version": "162",
+        "releaseDate": "2026-12-08",
+        "channel": "beta"
+      },
+      {
+        "version": "163",
+        "releaseDate": "2027-01-12",
+        "channel": "beta"
+      }
+    ],
+    "safari_ios": [
+      {
+        "version": "13.4",
+        "releaseDate": "2020-03-24",
+        "channel": "released"
+      },
+      {
+        "version": "14.5",
+        "releaseDate": "2021-04-26",
+        "channel": "released"
+      },
+      {
+        "version": "15.6",
+        "releaseDate": "2022-07-20",
+        "channel": "released"
+      },
+      {
+        "version": "16.6",
+        "releaseDate": "2023-07-24",
+        "channel": "released"
+      },
+      {
+        "version": "17.6",
+        "releaseDate": "2024-07-29",
+        "channel": "released"
+      },
+      {
+        "version": "18.6",
+        "releaseDate": "2025-07-29",
+        "channel": "released"
+      },
+      {
+        "version": "26.6",
+        "releaseDate": "2026-07-27",
+        "channel": "released"
+      },
+      {
+        "version": "27.2",
+        "releaseDate": "2026-10-26",
+        "channel": "current"
+      },
+      {
+        "version": "27.3",
+        "releaseDate": null,
+        "channel": "beta"
+      }
+    ],
+    "chrome": [
+      {
+        "version": "151",
+        "releaseDate": "2026-07-28",
+        "channel": "released"
+      },
+      {
+        "version": "152",
+        "releaseDate": "2026-08-25",
+        "channel": "released"
+      },
+      {
+        "version": "153",
+        "releaseDate": "2026-09-08",
+        "channel": "released"
+      },
+      {
+        "version": "154",
+        "releaseDate": "2026-09-22",
+        "channel": "released"
+      },
+      {
+        "version": "155",
+        "releaseDate": "2026-10-06",
+        "channel": "released"
+      },
+      {
+        "version": "156",
+        "releaseDate": "2026-10-20",
+        "channel": "released"
+      },
+      {
+        "version": "157",
+        "releaseDate": "2026-11-03",
+        "channel": "released"
+      },
+      {
+        "version": "158",
+        "releaseDate": "2026-11-17",
+        "channel": "current"
+      },
+      {
+        "version": "159",
+        "releaseDate": "2026-12-08",
+        "channel": "beta"
+      },
+      {
+        "version": "160",
+        "releaseDate": "2027-01-05",
+        "channel": "beta"
+      },
+      {
+        "version": "161",
+        "releaseDate": null,
+        "channel": "beta"
+      }
+    ],
+    "firefox": [
+      {
+        "version": "154",
+        "releaseDate": "2026-08-18",
+        "channel": "released"
+      },
+      {
+        "version": "155",
+        "releaseDate": "2026-09-01",
+        "channel": "released"
+      },
+      {
+        "version": "156",
+        "releaseDate": "2026-09-15",
+        "channel": "released"
+      },
+      {
+        "version": "157",
+        "releaseDate": "2026-09-29",
+        "channel": "released"
+      },
+      {
+        "version": "158",
+        "releaseDate": "2026-10-13",
+        "channel": "released"
+      },
+      {
+        "version": "159",
+        "releaseDate": "2026-10-27",
+        "channel": "released"
+      },
+      {
+        "version": "160",
+        "releaseDate": "2026-11-10",
+        "channel": "released"
+      },
+      {
+        "version": "161",
+        "releaseDate": "2026-11-24",
+        "channel": "current"
+      },
+      {
+        "version": "162",
+        "releaseDate": "2026-12-08",
+        "channel": "beta"
+      },
+      {
+        "version": "163",
+        "releaseDate": "2027-01-12",
+        "channel": "beta"
+      }
+    ],
+    "safari": [
+      {
+        "version": "13.1",
+        "releaseDate": "2020-03-24",
+        "channel": "released"
+      },
+      {
+        "version": "14.1",
+        "releaseDate": "2021-04-26",
+        "channel": "released"
+      },
+      {
+        "version": "15.6",
+        "releaseDate": "2022-07-20",
+        "channel": "released"
+      },
+      {
+        "version": "16.6",
+        "releaseDate": "2023-07-24",
+        "channel": "released"
+      },
+      {
+        "version": "17.6",
+        "releaseDate": "2024-07-29",
+        "channel": "released"
+      },
+      {
+        "version": "18.6",
+        "releaseDate": "2025-07-29",
+        "channel": "released"
+      },
+      {
+        "version": "26.6",
+        "releaseDate": "2026-07-27",
+        "channel": "released"
+      },
+      {
+        "version": "27.2",
+        "releaseDate": "2026-10-26",
+        "channel": "current"
+      },
+      {
+        "version": "27.3",
+        "releaseDate": null,
+        "channel": "beta"
+      }
+    ]
+  },
+  "support": {
+    "beforeinstallprompt": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": false,
+        "deprecated": false
+      }
+    },
+    "add-to-home-screen": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "web-app-manifest": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "display-modes": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "app-icons": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "theme-color": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "background-color": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "orientation": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "scope": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "start-url": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "service-worker-registration": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "caching-strategies": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "cache-management": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "request-interception": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "update-handling": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "offline-page": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "cache-first": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "network-first": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "stale-while-revalidate": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "indexeddb": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "push-api": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "declarative-web-push": {
+      "chrome_android": "not-supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "supported",
+      "chrome": "not-supported",
+      "firefox": "not-supported",
+      "safari": "supported",
+      "status": {
+        "experimental": true,
+        "standard_track": false,
+        "deprecated": false
+      },
+      "safari_iosVersion": "18.4",
+      "safariVersion": "16"
+    },
+    "notification-api": {
+      "chrome_android": "partial",
+      "firefox_android": "supported",
+      "safari_ios": "partial",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "notification-actions": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "notification-badges": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "silent-push": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "app-icon-badges": {
+      "chrome_android": "not-supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "notification-count": {
+      "chrome_android": "not-supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "background-sync-api": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": false,
+        "deprecated": false
+      }
+    },
+    "periodic-background-sync": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": false,
+        "deprecated": false
+      }
+    },
+    "deferred-actions": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": false,
+        "deprecated": false
+      }
+    },
+    "background-fetch-api": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "upload-resilience": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "progress-tracking": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "geolocation": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "device-orientation": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "device-motion": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "accelerometer": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "gyroscope": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "magnetometer": {
+      "chrome_android": "not-supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "not-supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "ambient-light": {
+      "chrome_android": "not-supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "not-supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "proximity": {
+      "chrome_android": "not-supported",
+      "firefox_android": "supported",
+      "safari_ios": "not-supported",
+      "chrome": "not-supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "web-bluetooth": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "partial",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "web-nfc": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "not-supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "web-usb": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "web-serial": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "webauthn": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "credential-management": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "biometric-integration": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "media-capture": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "getusermedia": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "video-recording": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "audio-recording": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "photo-capture": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "getdisplaymedia": {
+      "chrome_android": "not-supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "element-capture": {
+      "chrome_android": "not-supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "not-supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": false,
+        "deprecated": false
+      }
+    },
+    "region-capture": {
+      "chrome_android": "not-supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "not-supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": false,
+        "deprecated": false
+      }
+    },
+    "media-source": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "partial",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "audio-playback": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "video-playback": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "media-session": {
+      "chrome_android": "supported",
+      "firefox_android": "partial",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "picture-in-picture": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "background-audio": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": false,
+        "deprecated": false
+      }
+    },
+    "barcode-detection": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "partial",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "qr-code": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "partial",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "face-detection": {
+      "chrome_android": "not-supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "not-supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": false,
+        "deprecated": false
+      }
+    },
+    "text-detection": {
+      "chrome_android": "not-supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "not-supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": false,
+        "deprecated": false
+      }
+    },
+    "shape-detection": {
+      "chrome_android": "not-supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "not-supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": false,
+        "deprecated": false
+      }
+    },
+    "filereader": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "blob-urls": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "file-system-access": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "file-handling": {
+      "chrome_android": "not-supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "drag-drop": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "file-picker": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "directory-access": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "opfs": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "indexeddb-storage": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "localstorage": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "sessionstorage": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "cache-api": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "storage-manager": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "storage-quota": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "persistent-storage": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "clipboard-api": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "copy-paste": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "async-clipboard": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "viewport-control": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": false,
+        "deprecated": false
+      },
+      "chrome_androidVersion": "18",
+      "firefox_androidVersion": "4",
+      "safari_iosVersion": "3.1"
+    },
+    "fullscreen": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "partial",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "screen-orientation": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "display-modes-ux": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "view-transitions": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "web-animations": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "multi-touch": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "pointer-events": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "keyboard-api": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "virtual-keyboard": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "vibration": {
+      "chrome_android": "supported",
+      "firefox_android": "partial",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "haptic-patterns": {
+      "chrome_android": "supported",
+      "firefox_android": "partial",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "web-share": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "web-share-target": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "contact-picker": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "not-supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "protocol-handlers": {
+      "chrome_android": "not-supported",
+      "firefox_android": "supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "url-scheme-handling": {
+      "chrome_android": "not-supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": false,
+        "deprecated": false
+      }
+    },
+    "file-type-associations": {
+      "chrome_android": "not-supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": false,
+        "deprecated": false
+      }
+    },
+    "open-with-pwa": {
+      "chrome_android": "not-supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": false,
+        "deprecated": false
+      }
+    },
+    "manifest-shortcuts": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "jump-list": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      },
+      "chrome_androidVersion": "84"
+    },
+    "quick-actions": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      },
+      "chrome_androidVersion": "84"
+    },
+    "tts": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "voice-selection": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "speech-control": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "stt": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "continuous-recognition": {
+      "chrome_android": "not-supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "interim-results": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "web-audio": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "audio-context": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "audio-processing": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "network-info-api": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "connection-type": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "bandwidth": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "save-data": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "online-events": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "connection-status": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "broadcast-channel": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "message-channel": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "beacon": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "fetch-api": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "request-response": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "streaming": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "payment-request": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "payment-handler": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "apple-pay": {
+      "chrome_android": "not-supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "supported",
+      "chrome": "not-supported",
+      "firefox": "not-supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": false,
+        "deprecated": false
+      },
+      "safari_iosVersion": "10.1",
+      "safariVersion": "11.1"
+    },
+    "google-pay": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": false,
+        "standard_track": false,
+        "deprecated": false
+      },
+      "chrome_androidVersion": "61",
+      "chromeVersion": "61"
+    },
+    "digital-wallets": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "webxr": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "augmented-reality": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "virtual-reality": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "immersive-experiences": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "request-idle-callback": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "wake-lock": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "idle-detection": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "performance-apis": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "web-vitals": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "wasm-support": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "high-performance-computing": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "offscreen-canvas": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "background-processing": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "dedicated-workers": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "shared-workers": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "streams-api": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "readable-streams": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "writable-streams": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "transform-streams": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "permissions-api": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "permission-prompts": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "permission-states": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "https-requirement": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      },
+      "chrome_androidVersion": "45",
+      "firefox_androidVersion": "44",
+      "safari_iosVersion": "11.1"
+    },
+    "csp": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "secure-contexts": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "same-origin-policy": {
+      "chrome_android": "supported",
+      "firefox_android": "supported",
+      "safari_ios": "supported",
+      "chrome": "supported",
+      "firefox": "supported",
+      "safari": "supported",
+      "status": {
+        "experimental": false,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "window-controls-overlay": {
+      "chrome_android": "not-supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": false,
+        "deprecated": false
+      }
+    },
+    "display-mode-override": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    },
+    "tabbed-mode": {
+      "chrome_android": "supported",
+      "firefox_android": "not-supported",
+      "safari_ios": "not-supported",
+      "chrome": "supported",
+      "firefox": "not-supported",
+      "safari": "not-supported",
+      "status": {
+        "experimental": true,
+        "standard_track": true,
+        "deprecated": false
+      }
+    }
+  },
+  "mdnUrls": {
+    "beforeinstallprompt": "https://developer.mozilla.org/docs/Web/API/BeforeInstallPromptEvent",
+    "add-to-home-screen": "https://developer.mozilla.org/docs/Web/Progressive_web_apps/Manifest/Reference/name",
+    "web-app-manifest": "https://developer.mozilla.org/docs/Web/Progressive_web_apps/Manifest/Reference/name",
+    "display-modes": "https://developer.mozilla.org/docs/Web/Progressive_web_apps/Manifest/Reference/display",
+    "app-icons": "https://developer.mozilla.org/docs/Web/Progressive_web_apps/Manifest/Reference/icons",
+    "theme-color": "https://developer.mozilla.org/docs/Web/Progressive_web_apps/Manifest/Reference/theme_color",
+    "background-color": "https://developer.mozilla.org/docs/Web/Progressive_web_apps/Manifest/Reference/background_color",
+    "orientation": "https://developer.mozilla.org/docs/Web/Progressive_web_apps/Manifest/Reference/orientation",
+    "scope": "https://developer.mozilla.org/docs/Web/Progressive_web_apps/Manifest/Reference/scope",
+    "start-url": "https://developer.mozilla.org/docs/Web/Progressive_web_apps/Manifest/Reference/start_url",
+    "service-worker-registration": "https://developer.mozilla.org/docs/Web/API/ServiceWorkerRegistration",
+    "caching-strategies": "https://developer.mozilla.org/docs/Web/API/Cache",
+    "cache-management": "https://developer.mozilla.org/docs/Web/API/CacheStorage",
+    "request-interception": "https://developer.mozilla.org/docs/Web/API/ServiceWorkerGlobalScope/fetch_event",
+    "update-handling": "https://developer.mozilla.org/docs/Web/API/ServiceWorkerRegistration/updatefound_event",
+    "offline-page": "https://developer.mozilla.org/docs/Web/API/Cache",
+    "cache-first": "https://developer.mozilla.org/docs/Web/API/Cache",
+    "network-first": "https://developer.mozilla.org/docs/Web/API/Cache",
+    "stale-while-revalidate": "https://developer.mozilla.org/docs/Web/API/Cache",
+    "indexeddb": "https://developer.mozilla.org/docs/Web/API/IDBFactory",
+    "push-api": "https://developer.mozilla.org/docs/Web/API/PushManager",
+    "notification-api": "https://developer.mozilla.org/docs/Web/API/Notification",
+    "notification-actions": "https://developer.mozilla.org/docs/Web/API/Notification/actions",
+    "notification-badges": "https://developer.mozilla.org/docs/Web/API/Notification/badge",
+    "silent-push": "https://developer.mozilla.org/docs/Web/API/PushManager",
+    "app-icon-badges": "https://developer.mozilla.org/docs/Web/API/Navigator/setAppBadge",
+    "notification-count": "https://developer.mozilla.org/docs/Web/API/Navigator/setAppBadge",
+    "background-sync-api": "https://developer.mozilla.org/docs/Web/API/SyncManager",
+    "periodic-background-sync": "https://developer.mozilla.org/docs/Web/API/PeriodicSyncManager",
+    "deferred-actions": "https://developer.mozilla.org/docs/Web/API/ServiceWorkerGlobalScope/sync_event",
+    "background-fetch-api": "https://developer.mozilla.org/docs/Web/API/BackgroundFetchManager",
+    "upload-resilience": "https://developer.mozilla.org/docs/Web/API/BackgroundFetchManager",
+    "progress-tracking": "https://developer.mozilla.org/docs/Web/API/BackgroundFetchManager",
+    "geolocation": "https://developer.mozilla.org/docs/Web/API/Geolocation",
+    "device-orientation": "https://developer.mozilla.org/docs/Web/API/DeviceOrientationEvent",
+    "device-motion": "https://developer.mozilla.org/docs/Web/API/DeviceMotionEvent",
+    "accelerometer": "https://developer.mozilla.org/docs/Web/API/Accelerometer",
+    "gyroscope": "https://developer.mozilla.org/docs/Web/API/Gyroscope",
+    "magnetometer": "https://developer.mozilla.org/docs/Web/API/Magnetometer",
+    "ambient-light": "https://developer.mozilla.org/docs/Web/API/AmbientLightSensor",
+    "web-bluetooth": "https://developer.mozilla.org/docs/Web/API/Bluetooth",
+    "web-nfc": "https://developer.mozilla.org/docs/Web/API/NDEFReader",
+    "web-usb": "https://developer.mozilla.org/docs/Web/API/USB",
+    "web-serial": "https://developer.mozilla.org/docs/Web/API/Serial",
+    "webauthn": "https://developer.mozilla.org/docs/Web/API/PublicKeyCredential",
+    "credential-management": "https://developer.mozilla.org/docs/Web/API/CredentialsContainer",
+    "biometric-integration": "https://developer.mozilla.org/docs/Web/API/PublicKeyCredential",
+    "media-capture": "https://developer.mozilla.org/docs/Web/API/MediaDevices",
+    "getusermedia": "https://developer.mozilla.org/docs/Web/API/MediaDevices/getUserMedia",
+    "video-recording": "https://developer.mozilla.org/docs/Web/API/MediaRecorder",
+    "audio-recording": "https://developer.mozilla.org/docs/Web/API/MediaRecorder",
+    "photo-capture": "https://developer.mozilla.org/docs/Web/API/ImageCapture",
+    "getdisplaymedia": "https://developer.mozilla.org/docs/Web/API/MediaDevices/getDisplayMedia",
+    "media-source": "https://developer.mozilla.org/docs/Web/API/MediaSource",
+    "audio-playback": "https://developer.mozilla.org/docs/Web/API/HTMLAudioElement",
+    "video-playback": "https://developer.mozilla.org/docs/Web/API/HTMLVideoElement",
+    "media-session": "https://developer.mozilla.org/docs/Web/API/MediaSession",
+    "picture-in-picture": "https://developer.mozilla.org/docs/Web/API/PictureInPictureWindow",
+    "barcode-detection": "https://developer.mozilla.org/docs/Web/API/BarcodeDetector",
+    "qr-code": "https://developer.mozilla.org/docs/Web/API/BarcodeDetector",
+    "filereader": "https://developer.mozilla.org/docs/Web/API/FileReader",
+    "blob-urls": "https://developer.mozilla.org/docs/Web/API/URL/createObjectURL_static",
+    "file-system-access": "https://developer.mozilla.org/docs/Web/API/Window/showOpenFilePicker",
+    "file-handling": "https://developer.mozilla.org/docs/Web/API/LaunchQueue",
+    "drag-drop": "https://developer.mozilla.org/docs/Web/API/DataTransfer",
+    "file-picker": "https://developer.mozilla.org/docs/Web/API/Window/showOpenFilePicker",
+    "directory-access": "https://developer.mozilla.org/docs/Web/API/Window/showDirectoryPicker",
+    "opfs": "https://developer.mozilla.org/docs/Web/API/StorageManager/getDirectory",
+    "indexeddb-storage": "https://developer.mozilla.org/docs/Web/API/IDBFactory",
+    "localstorage": "https://developer.mozilla.org/docs/Web/API/Window/localStorage",
+    "sessionstorage": "https://developer.mozilla.org/docs/Web/API/Window/sessionStorage",
+    "cache-api": "https://developer.mozilla.org/docs/Web/API/Cache",
+    "storage-manager": "https://developer.mozilla.org/docs/Web/API/StorageManager",
+    "storage-quota": "https://developer.mozilla.org/docs/Web/API/StorageManager/estimate",
+    "persistent-storage": "https://developer.mozilla.org/docs/Web/API/StorageManager/persist",
+    "clipboard-api": "https://developer.mozilla.org/docs/Web/API/Clipboard",
+    "copy-paste": "https://developer.mozilla.org/docs/Web/API/Clipboard/write",
+    "async-clipboard": "https://developer.mozilla.org/docs/Web/API/Navigator/clipboard",
+    "fullscreen": "https://developer.mozilla.org/docs/Web/API/Element/requestFullscreen",
+    "screen-orientation": "https://developer.mozilla.org/docs/Web/API/ScreenOrientation",
+    "display-modes-ux": "https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@media/display-mode",
+    "view-transitions": "https://developer.mozilla.org/docs/Web/API/ViewTransition",
+    "web-animations": "https://developer.mozilla.org/docs/Web/API/Animation",
+    "multi-touch": "https://developer.mozilla.org/docs/Web/API/TouchEvent",
+    "pointer-events": "https://developer.mozilla.org/docs/Web/API/PointerEvent",
+    "keyboard-api": "https://developer.mozilla.org/docs/Web/API/Keyboard",
+    "virtual-keyboard": "https://developer.mozilla.org/docs/Web/API/VirtualKeyboard",
+    "vibration": "https://developer.mozilla.org/docs/Web/API/Navigator/vibrate",
+    "haptic-patterns": "https://developer.mozilla.org/docs/Web/API/Navigator/vibrate",
+    "web-share": "https://developer.mozilla.org/docs/Web/API/Navigator/share",
+    "web-share-target": "https://developer.mozilla.org/docs/Web/API/Navigator/share",
+    "contact-picker": "https://developer.mozilla.org/docs/Web/API/ContactsManager",
+    "protocol-handlers": "https://developer.mozilla.org/docs/Web/API/Navigator/registerProtocolHandler",
+    "url-scheme-handling": "https://developer.mozilla.org/docs/Web/Progressive_web_apps/Manifest/Reference/protocol_handlers",
+    "open-with-pwa": "https://developer.mozilla.org/docs/Web/API/LaunchQueue",
+    "manifest-shortcuts": "https://developer.mozilla.org/docs/Web/Progressive_web_apps/Manifest/Reference/shortcuts",
+    "tts": "https://developer.mozilla.org/docs/Web/API/SpeechSynthesis",
+    "voice-selection": "https://developer.mozilla.org/docs/Web/API/SpeechSynthesisVoice",
+    "speech-control": "https://developer.mozilla.org/docs/Web/API/SpeechSynthesisUtterance",
+    "stt": "https://developer.mozilla.org/docs/Web/API/SpeechRecognition",
+    "continuous-recognition": "https://developer.mozilla.org/docs/Web/API/SpeechRecognition/continuous",
+    "interim-results": "https://developer.mozilla.org/docs/Web/API/SpeechRecognition/interimResults",
+    "web-audio": "https://developer.mozilla.org/docs/Web/API/AudioContext",
+    "audio-context": "https://developer.mozilla.org/docs/Web/API/AudioContext",
+    "audio-processing": "https://developer.mozilla.org/docs/Web/API/AudioWorklet",
+    "network-info-api": "https://developer.mozilla.org/docs/Web/API/NetworkInformation",
+    "connection-type": "https://developer.mozilla.org/docs/Web/API/NetworkInformation/effectiveType",
+    "bandwidth": "https://developer.mozilla.org/docs/Web/API/NetworkInformation/downlink",
+    "save-data": "https://developer.mozilla.org/docs/Web/API/NetworkInformation/saveData",
+    "online-events": "https://developer.mozilla.org/docs/Web/API/Window/online_event",
+    "connection-status": "https://developer.mozilla.org/docs/Web/API/Navigator/onLine",
+    "broadcast-channel": "https://developer.mozilla.org/docs/Web/API/BroadcastChannel",
+    "message-channel": "https://developer.mozilla.org/docs/Web/API/MessageChannel",
+    "beacon": "https://developer.mozilla.org/docs/Web/API/Navigator/sendBeacon",
+    "fetch-api": "https://developer.mozilla.org/docs/Web/API/Window/fetch",
+    "request-response": "https://developer.mozilla.org/docs/Web/API/Request",
+    "streaming": "https://developer.mozilla.org/docs/Web/API/ReadableStream",
+    "payment-request": "https://developer.mozilla.org/docs/Web/API/PaymentRequest",
+    "payment-handler": "https://developer.mozilla.org/docs/Web/API/PaymentManager",
+    "digital-wallets": "https://developer.mozilla.org/docs/Web/API/PaymentRequest",
+    "webxr": "https://developer.mozilla.org/docs/Web/API/XRSystem",
+    "augmented-reality": "https://developer.mozilla.org/docs/Web/API/XRSession",
+    "virtual-reality": "https://developer.mozilla.org/docs/Web/API/XRSession",
+    "immersive-experiences": "https://developer.mozilla.org/docs/Web/API/XRSession",
+    "request-idle-callback": "https://developer.mozilla.org/docs/Web/API/Window/requestIdleCallback",
+    "wake-lock": "https://developer.mozilla.org/docs/Web/API/WakeLock",
+    "idle-detection": "https://developer.mozilla.org/docs/Web/API/IdleDetector",
+    "performance-apis": "https://developer.mozilla.org/docs/Web/API/Performance",
+    "web-vitals": "https://developer.mozilla.org/docs/Web/API/PerformanceObserver",
+    "wasm-support": "https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface",
+    "high-performance-computing": "https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/instantiate_static",
+    "offscreen-canvas": "https://developer.mozilla.org/docs/Web/API/OffscreenCanvas",
+    "background-processing": "https://developer.mozilla.org/docs/Web/API/Worker",
+    "dedicated-workers": "https://developer.mozilla.org/docs/Web/API/Worker",
+    "shared-workers": "https://developer.mozilla.org/docs/Web/API/SharedWorker",
+    "streams-api": "https://developer.mozilla.org/docs/Web/API/ReadableStream",
+    "readable-streams": "https://developer.mozilla.org/docs/Web/API/ReadableStream",
+    "writable-streams": "https://developer.mozilla.org/docs/Web/API/WritableStream",
+    "transform-streams": "https://developer.mozilla.org/docs/Web/API/TransformStream",
+    "permissions-api": "https://developer.mozilla.org/docs/Web/API/Permissions",
+    "permission-prompts": "https://developer.mozilla.org/docs/Web/API/Permissions/query",
+    "permission-states": "https://developer.mozilla.org/docs/Web/API/Permissions/query",
+    "csp": "https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+    "secure-contexts": "https://developer.mozilla.org/docs/Web/API/Window/isSecureContext",
+    "display-mode-override": "https://developer.mozilla.org/docs/Web/Progressive_web_apps/Manifest/Reference/display_override",
+    "tabbed-mode": "https://developer.mozilla.org/docs/Web/Progressive_web_apps/Manifest/Reference/display_override"
+  }
+}

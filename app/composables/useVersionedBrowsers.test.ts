@@ -264,3 +264,49 @@ describe('useVersionedBrowsers — precomputed sparkline series', () => {
     expect(vb.sparklineDomain.start).toMatch(/^\d{4}-\d{2}-\d{2}$/)
   })
 })
+
+describe('useVersionedBrowsers — build-time initial state', () => {
+  test('hydrate primes versions, releases, support, and scores without loading', () => {
+    const vb = useVersionedBrowsers(GROUPS)
+
+    vb.hydrate({
+      browserVersions: { chrome: '146', firefox: '148', safari: '26.4' },
+      releasesByBrowser: {
+        safari_ios: [
+          { version: '26.4', releaseDate: '2026-03-24', channel: 'current' }
+        ]
+      },
+      support: {
+        badging: {
+          chrome_android: 'unknown',
+          firefox_android: 'unknown',
+          safari_ios: 'supported',
+          chrome: 'unknown',
+          firefox: 'unknown',
+          safari: 'unknown',
+          status: {
+            experimental: false,
+            standard_track: true,
+            deprecated: false
+          }
+        }
+      },
+      mdnUrls: {
+        badging:
+          'https://developer.mozilla.org/docs/Web/API/Navigator/setAppBadge'
+      }
+    })
+
+    expect(vb.selectedVersion.value.safari_ios).toBe('26.4')
+    expect(
+      vb.columnSupport(
+        'safari_ios',
+        'badging',
+        undefined,
+        'api.Navigator.setAppBadge'
+      ).safari_ios
+    ).toBe('supported')
+    expect(vb.columnScores('safari_ios').weighted).toBe(100)
+    expect(vi.mocked(getMdnBcdSupport)).not.toHaveBeenCalled()
+  })
+})

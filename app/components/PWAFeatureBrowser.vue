@@ -7,19 +7,28 @@ import type {
   BrowserId,
   Platform
 } from '../composables/useBrowserSupport'
-import { getMdnUrlFromBcd } from '../utils/canIUseLoader'
 import {
-  collectBrowserFeatures,
   collectExperimentalCategoryIds,
   collectExperimentalFeatureIds,
   collectExperimentalGroupIds,
   activateGroupFromMetaEvent
 } from '../utils/experimental-features'
-import { useVersionedBrowsers } from '../composables/useVersionedBrowsers'
+import {
+  useVersionedBrowsers
+} from '../composables/useVersionedBrowsers'
+import type { InitialCompatibility } from '../data/initial-compatibility.schema'
+import initialCompatibilityData from '../data/initial-compatibility.json'
 
 const { t } = useI18n()
 const { features: pwaFeatures } = usePWAFeatures()
+
+// Generated from the same build-time snapshots as the table; covered by
+// initial-compatibility.data.test.ts. Hydrating before render is what makes the
+// table prerenderable without waiting for onMounted or a client fetch.
+const initialCompatibility = initialCompatibilityData as InitialCompatibility
+
 const vb = useVersionedBrowsers(pwaFeatures)
+vb.hydrate(initialCompatibility)
 const {
   selectedVersion,
   releasesByBrowser,
@@ -62,13 +71,34 @@ function updateBreakpoint() {
   }
 }
 
-// Store precomputed MDN URLs by feature ID
-const mdnUrls = ref<Map<string, string | undefined>>(new Map())
+// MDN URLs come from the same build-time initial state, so links are present
+// in the prerendered rows.
+const mdnUrls = ref<Map<string, string | undefined>>(
+  new Map<string, string | undefined>(
+    Object.entries(initialCompatibility.mdnUrls)
+  )
+)
 
-// Pre-computed Sets of experimental/non-standard features (populated once in onMounted)
-const experimentalFeatureIds = ref<Set<string>>(new Set())
-const experimentalCategoryIds = ref<Set<string>>(new Set())
-const experimentalGroupIds = ref<Set<string>>(new Set())
+// Pre-computed from the hydrated support status, so the filter is correct on
+// the first render instead of waiting for a client load.
+const experimentalFeatureIds = ref(
+  collectExperimentalFeatureIds(
+    pwaFeatures,
+    feature =>
+      columnSupport(
+        'chrome_android',
+        feature.id,
+        feature.canIUseId,
+        feature.mdnBcdPath
+      ).status
+  )
+)
+const experimentalCategoryIds = ref(
+  collectExperimentalCategoryIds(pwaFeatures, experimentalFeatureIds.value)
+)
+const experimentalGroupIds = ref(
+  collectExperimentalGroupIds(pwaFeatures, experimentalCategoryIds.value)
+)
 
 /**
  * Lightweight computeds that return the pre-computed experimental IDs, or an empty
@@ -144,20 +174,24 @@ function handleKeydown(event: KeyboardEvent): void {
 }
 
 /**
- * Apply the ?showExperimental=true deep link.
+ * Apply the ?showExperimental=true deep link after hydration.
  *
- * Watches the query instead of reading it once at mount. A prerendered page hydrates
- * against the query-less payload route and gets the real route back later
- * (nuxt/nuxt#35355, nuxt/nuxt#35442), so a mount-time read sees an empty query and
- * silently ignores the link.
+ * The initial HTML is prerendered without the query, so applying it during
+ * setup would make the hydrated client render differ from the server output.
+ * A prerendered page also gets the real route back after the query-less payload
+ * route (nuxt/nuxt#35355, nuxt/nuxt#35442), so the watch handles later changes
+ * and onNuxtReady re-reads the restored URL once hydration is complete.
  */
-watch(
-  () => route.query.showExperimental,
-  (value) => {
-    showExperimental.value = value === 'true'
-  },
-  { immediate: true }
-)
+let experimentalQueryReady = false
+watch(() => route.query.showExperimental, (value) => {
+  if (experimentalQueryReady) showExperimental.value = value === 'true'
+})
+if (import.meta.client) {
+  onNuxtReady(() => {
+    experimentalQueryReady = true
+    showExperimental.value = route.query.showExperimental === 'true'
+  })
+}
 
 /**
  * Toggle the filter and record it in the URL.
@@ -189,56 +223,9 @@ watch(showExperimental, (newValue) => {
   )
 })
 
-// Load support data for all features on mount
-onMounted(async () => {
-  const allFeatures = collectBrowserFeatures(pwaFeatures)
-
-  // Load support data and MDN URLs for all features in parallel
-  const allBrowserIds = [...mobileBrowserConfig, ...desktopBrowserConfig].map(b => b.id)
-  await Promise.all([
-    vb.init(allBrowserIds),
-    ...allFeatures.map(async (feature) => {
-      if (feature.mdnBcdPath) {
-        const url = await getMdnUrlFromBcd(feature.mdnBcdPath)
-        mdnUrls.value.set(feature.id, url)
-      }
-    })
-  ])
-
-  // Pre-compute which features are experimental/non-standard (once, after support data loads)
-  const experimentalFeatures = collectExperimentalFeatureIds(
-    pwaFeatures,
-    feature =>
-      columnSupport(
-        'chrome_android',
-        feature.id,
-        feature.canIUseId,
-        feature.mdnBcdPath
-      ).status
-  )
-
-  // Pre-compute which categories are all-experimental
-  const experimentalCategories = collectExperimentalCategoryIds(
-    pwaFeatures,
-    experimentalFeatures
-  )
-
-  // Pre-compute which groups are all-experimental
-  const experimentalGroups = collectExperimentalGroupIds(
-    pwaFeatures,
-    experimentalCategories
-  )
-
-  // Assign once, so dependent state (disabled items, previously opened categories)
-  // reacts to data that resolves after the first render
-  experimentalFeatureIds.value = experimentalFeatures
-  experimentalCategoryIds.value = experimentalCategories
-  experimentalGroupIds.value = experimentalGroups
-
-  // Add keyboard shortcut listeners
+// Client-only listeners; data is already hydrated from the build-time state.
+onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
-
-  // Initialize and listen for breakpoint changes
   updateBreakpoint()
   window.addEventListener('resize', updateBreakpoint)
 })
@@ -341,15 +328,6 @@ const browsers = computed(() =>
     scores: columnScores(browser.id)
   }))
 )
-
-// Visible browsers based on screen size
-const visibleBrowsers = computed(() => {
-  if (isLargeScreen.value) {
-    return browsers.value // Show all 3 browsers on desktop
-  }
-  const selectedBrowser = browsers.value[selectedBrowserIndex.value]
-  return selectedBrowser ? [selectedBrowser] : [] // Show only selected browser on mobile
-})
 
 // Browser tabs for mobile selector
 const browserTabs = computed(() =>
@@ -574,96 +552,182 @@ function createCategoryItems(group: PWAFeatureGroup) {
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
-      <ClientOnly>
-        <div
-          ref="swipeContainer"
-          class="grid grid-cols-1 lg:grid-cols-3 gap-8"
+      <div
+        ref="swipeContainer"
+        class="grid grid-cols-1 lg:grid-cols-3 gap-8"
+      >
+        <!-- Browser Columns -->
+        <section
+          v-for="(browser, browserIndex) in browsers"
+          :key="browser.id"
+          :aria-labelledby="`heading-${browser.id}`"
+          :class="[
+            'flex flex-col space-y-4',
+            browserIndex === selectedBrowserIndex ? '' : 'hidden lg:flex'
+          ]"
         >
-          <!-- Browser Columns -->
-          <section
-            v-for="(browser, browserIndex) in visibleBrowsers"
-            :key="browserIndex"
-            :aria-labelledby="`heading-${browser.id}`"
-            class="flex flex-col space-y-4"
+          <h2
+            :id="`heading-${browser.id}`"
+            class="sr-only"
           >
-            <h2
-              :id="`heading-${browser.id}`"
-              class="sr-only"
-            >
-              {{ browser.name }} {{ t('browser.for') }}
-              {{ browser.platformLabel }}
-            </h2>
-            <!-- Browser Header Card -->
-            <UCard>
-              <template #header>
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center gap-3">
-                    <UIcon
-                      :name="browser.icon"
-                      :class="browser.color"
-                      class="w-10 h-10"
-                    />
-                    <div>
-                      <div class="text-lg flex items-center gap-2">
-                        <span class="font-semibold">{{ browser.name }}</span>
-                        <span
-                          class="font-normal text-gray-500 dark:text-gray-400 flex items-center gap-1"
-                        >
-                          {{ t('browser.for') }}
-                          <UIcon
-                            v-for="pIcon in browser.platformIcons"
-                            :key="pIcon"
-                            :name="pIcon"
-                            aria-hidden="true"
-                            class="w-4 h-4"
-                          />
-                          <span class="sr-only">{{
-                            browser.platformLabel
-                          }}</span>
-                        </span>
-                        <!-- Optical nudge on the version chip: the 24px chip is
+            {{ browser.name }} {{ t('browser.for') }}
+            {{ browser.platformLabel }}
+          </h2>
+          <!-- Browser Header Card -->
+          <UCard>
+            <template #header>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <UIcon
+                    :name="browser.icon"
+                    :class="browser.color"
+                    class="w-10 h-10"
+                  />
+                  <div>
+                    <div class="text-lg flex items-center gap-2">
+                      <span class="font-semibold">{{ browser.name }}</span>
+                      <span
+                        class="font-normal text-gray-500 dark:text-gray-400 flex items-center gap-1"
+                      >
+                        {{ t('browser.for') }}
+                        <UIcon
+                          v-for="pIcon in browser.platformIcons"
+                          :key="pIcon"
+                          :name="pIcon"
+                          aria-hidden="true"
+                          class="w-4 h-4"
+                        />
+                        <span class="sr-only">{{
+                          browser.platformLabel
+                        }}</span>
+                      </span>
+                      <!-- Optical nudge on the version chip: the 24px chip is
                              flex-centered on the name's 28px line box, but the
                              digits have no descender (ink ~1px above the box
                              center) and the name's perceptual mass is its
                              x-height, ~2px below its cap center, so the chip
                              reads high. -->
-                        <USelect
-                          :model-value="selectedVersion[browser.id]"
-                          :items="[...(releasesByBrowser[browser.id] ?? [])]
-                            .reverse()
-                            .map(r => ({
-                              label: r.channel === 'released' || r.channel === 'current'
-                                ? r.version
-                                : `${r.version} (${t('browser.channel.' + r.channel)})`,
-                              value: r.version
-                            }))"
-                          size="xs"
-                          class="relative top-[1.5px]"
-                          :ui="{ content: 'w-fit min-w-(--reka-select-trigger-width) dark:ring-gray-500' }"
-                          :aria-label="t('browser.versionSelect', { name: browser.name })"
-                          @update:model-value="(v) => onVersionSelect(browser.id, v)"
-                        />
-                        <span
-                          v-if="isVersionLoading[browser.id]"
-                          class="text-sm text-gray-500 dark:text-gray-400 animate-pulse"
-                        >{{ t('browser.loading') }}</span>
-                      </div>
-                      <button
-                        type="button"
-                        :class="['mt-1 block', browser.color]"
-                        :aria-label="t('browser.trendLabel', { name: browser.name })"
-                        @click="openTrend(browser.id)"
-                      >
-                        <VersionScoreSparkline
-                          :series="sparklineSeries(browser.id)"
-                          :domain-start="sparklineDomain.start"
-                          :domain-end="sparklineDomain.end"
-                          :y-min="50"
-                        />
-                      </button>
+                      <USelect
+                        :model-value="selectedVersion[browser.id]"
+                        :items="[...(releasesByBrowser[browser.id] ?? [])]
+                          .reverse()
+                          .map(r => ({
+                            label: r.channel === 'released' || r.channel === 'current'
+                              ? r.version
+                              : `${r.version} (${t('browser.channel.' + r.channel)})`,
+                            value: r.version
+                          }))"
+                        size="xs"
+                        class="relative top-[1.5px]"
+                        :ui="{ content: 'w-fit min-w-(--reka-select-trigger-width) dark:ring-gray-500' }"
+                        :aria-label="t('browser.versionSelect', { name: browser.name })"
+                        @update:model-value="(v) => onVersionSelect(browser.id, v)"
+                      />
+                      <span
+                        v-if="isVersionLoading[browser.id]"
+                        class="text-sm text-gray-500 dark:text-gray-400 animate-pulse"
+                      >{{ t('browser.loading') }}</span>
                     </div>
+                    <button
+                      type="button"
+                      :class="['mt-1 block', browser.color]"
+                      :aria-label="t('browser.trendLabel', { name: browser.name })"
+                      @click="openTrend(browser.id)"
+                    >
+                      <VersionScoreSparkline
+                        :series="sparklineSeries(browser.id)"
+                        :domain-start="sparklineDomain.start"
+                        :domain-end="sparklineDomain.end"
+                        :y-min="50"
+                      />
+                    </button>
                   </div>
+                </div>
+                <UTooltip
+                  :ui="{
+                    content:
+                      'bg-gray-900/90 dark:bg-gray-800/90 flex-col items-start h-auto'
+                  }"
+                >
+                  <template #content>
+                    <div class="text-xs">
+                      <div class="mb-2">
+                        <span class="text-gray-400">{{
+                          t('scores.stableFeatures')
+                        }}</span><br>
+                        {{
+                          t('scores.raw', {
+                            score: browser.scores.unweighted
+                          })
+                        }}
+                      </div>
+                      <div>
+                        <span class="text-gray-400">{{
+                          t('scores.withExperimental')
+                        }}</span><br>
+                        {{
+                          t('scores.weightedAndRaw', {
+                            weighted: browser.scores.weightedFull,
+                            raw: browser.scores.unweightedFull
+                          })
+                        }}
+                      </div>
+                    </div>
+                  </template>
+                  <button
+                    type="button"
+                    :aria-label="
+                      t('browser.scoreLabel', {
+                        name: browser.name,
+                        score: browser.scores.weighted
+                      })
+                    "
+                    :class="[
+                      'appearance-none bg-transparent border-0 p-0 m-0 font-inherit text-4xl font-bold cursor-pointer border-b-2 border-dotted border-current border-opacity-50 hover:border-opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500',
+                      browser.color
+                    ]"
+                  >
+                    {{ browser.scores.weighted }}
+                  </button>
+                </UTooltip>
+              </div>
+            </template>
+          </UCard>
+
+          <!-- Feature Groups Accordion -->
+          <div
+            @click.capture="handleGroupMetaClick"
+            @keydown.capture="handleGroupMetaClick"
+          >
+            <UAccordion
+              v-model="openGroups"
+              :items="groupItems"
+              type="multiple"
+              :unmount-on-hide="false"
+            >
+              <template #default="{ item }">
+                <span
+                  :data-group-id="item.value"
+                  class="inline-flex items-center gap-2"
+                >
+                  {{ item.label }}
+                  <!-- All-experimental group: "0" reads as missing browser support,
+                         when the truth is that nothing here counts toward the score. -->
                   <UTooltip
+                    v-if="experimentalGroupIds.has(item.value)"
+                    :text="t('features.noStableScore')"
+                  >
+                    <UBadge
+                      variant="subtle"
+                      color="neutral"
+                      :ui="{ base: 'px-[5px] py-[3px]' }"
+                    >
+                      <span aria-hidden="true">—</span>
+                      <span class="sr-only">{{ t('features.noStableScore') }}</span>
+                    </UBadge>
+                  </UTooltip>
+                  <UTooltip
+                    v-else-if="browser.scores.groupScores[item.value]"
                     :ui="{
                       content:
                         'bg-gray-900/90 dark:bg-gray-800/90 flex-col items-start h-auto'
@@ -677,7 +741,9 @@ function createCategoryItems(group: PWAFeatureGroup) {
                           }}</span><br>
                           {{
                             t('scores.raw', {
-                              score: browser.scores.unweighted
+                              score:
+                                browser.scores.groupScores[item.value]
+                                  ?.unweighted
                             })
                           }}
                         </div>
@@ -687,252 +753,167 @@ function createCategoryItems(group: PWAFeatureGroup) {
                           }}</span><br>
                           {{
                             t('scores.weightedAndRaw', {
-                              weighted: browser.scores.weightedFull,
-                              raw: browser.scores.unweightedFull
+                              weighted:
+                                browser.scores.groupScores[item.value]
+                                  ?.weightedFull,
+                              raw: browser.scores.groupScores[item.value]
+                                ?.unweightedFull
                             })
                           }}
                         </div>
                       </div>
                     </template>
-                    <button
-                      type="button"
-                      :aria-label="
-                        t('browser.scoreLabel', {
-                          name: browser.name,
-                          score: browser.scores.weighted
-                        })
-                      "
-                      :class="[
-                        'appearance-none bg-transparent border-0 p-0 m-0 font-inherit text-4xl font-bold cursor-pointer border-b-2 border-dotted border-current border-opacity-50 hover:border-opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500',
-                        browser.color
-                      ]"
+                    <UBadge
+                      variant="subtle"
+                      color="neutral"
+                      :ui="{ base: 'px-[5px] py-[3px]' }"
                     >
-                      {{ browser.scores.weighted }}
-                    </button>
+                      {{ browser.scores.groupScores[item.value]?.weighted }}
+                    </UBadge>
                   </UTooltip>
-                </div>
+                </span>
               </template>
-            </UCard>
-
-            <!-- Feature Groups Accordion -->
-            <div
-              @click.capture="handleGroupMetaClick"
-              @keydown.capture="handleGroupMetaClick"
-            >
-              <UAccordion
-                v-model="openGroups"
-                :items="groupItems"
-                type="multiple"
+              <template
+                v-for="group in pwaFeatures"
+                :key="group.id"
+                #[group.id]
               >
-                <template #default="{ item }">
-                  <span
-                    :data-group-id="item.value"
-                    class="inline-flex items-center gap-2"
+                <!-- Categories within this group -->
+                <div class="pl-6">
+                  <UAccordion
+                    v-model="openCategories"
+                    :items="createCategoryItems(group)"
+                    type="multiple"
+                    :unmount-on-hide="false"
                   >
-                    {{ item.label }}
-                    <!-- All-experimental group: "0" reads as missing browser support,
-                         when the truth is that nothing here counts toward the score. -->
-                    <UTooltip
-                      v-if="experimentalGroupIds.has(item.value)"
-                      :text="t('features.noStableScore')"
+                    <template
+                      v-for="category in group.categories"
+                      :key="category.id"
+                      #[category.id]
                     >
-                      <UBadge
-                        variant="subtle"
-                        color="neutral"
-                        :ui="{ base: 'px-[5px] py-[3px]' }"
-                      >
-                        <span aria-hidden="true">—</span>
-                        <span class="sr-only">{{ t('features.noStableScore') }}</span>
-                      </UBadge>
-                    </UTooltip>
-                    <UTooltip
-                      v-else-if="browser.scores.groupScores[item.value]"
-                      :ui="{
-                        content:
-                          'bg-gray-900/90 dark:bg-gray-800/90 flex-col items-start h-auto'
-                      }"
-                    >
-                      <template #content>
-                        <div class="text-xs">
-                          <div class="mb-2">
-                            <span class="text-gray-400">{{
-                              t('scores.stableFeatures')
-                            }}</span><br>
-                            {{
-                              t('scores.raw', {
-                                score:
-                                  browser.scores.groupScores[item.value]
-                                    ?.unweighted
-                              })
-                            }}
-                          </div>
-                          <div>
-                            <span class="text-gray-400">{{
-                              t('scores.withExperimental')
-                            }}</span><br>
-                            {{
-                              t('scores.weightedAndRaw', {
-                                weighted:
-                                  browser.scores.groupScores[item.value]
-                                    ?.weightedFull,
-                                raw: browser.scores.groupScores[item.value]
-                                  ?.unweightedFull
-                              })
-                            }}
-                          </div>
-                        </div>
-                      </template>
-                      <UBadge
-                        variant="subtle"
-                        color="neutral"
-                        :ui="{ base: 'px-[5px] py-[3px]' }"
-                      >
-                        {{ browser.scores.groupScores[item.value]?.weighted }}
-                      </UBadge>
-                    </UTooltip>
-                  </span>
-                </template>
-                <template
-                  v-for="group in pwaFeatures"
-                  :key="group.id"
-                  #[group.id]
-                >
-                  <!-- Categories within this group -->
-                  <div class="pl-6">
-                    <UAccordion
-                      v-model="openCategories"
-                      :items="createCategoryItems(group)"
-                      type="multiple"
-                    >
-                      <template
-                        v-for="category in group.categories"
-                        :key="category.id"
-                        #[category.id]
-                      >
-                        <!-- Features within this category -->
-                        <div class="space-y-1 pl-6 pb-3">
-                          <div
-                            v-for="feature in category.features"
-                            v-show="!hiddenFeatureIds.has(feature.id)"
-                            :key="feature.id"
-                            class="flex items-center justify-between py-1"
-                          >
-                            <div class="flex-1 min-w-0 pr-3">
-                              <div class="flex items-center gap-1.5">
+                      <!-- Features within this category -->
+                      <div class="space-y-1 pl-6 pb-3">
+                        <div
+                          v-for="feature in category.features"
+                          v-show="!hiddenFeatureIds.has(feature.id)"
+                          :key="feature.id"
+                          class="flex items-center justify-between py-1"
+                        >
+                          <div class="flex-1 min-w-0 pr-3">
+                            <div class="flex items-center gap-1.5">
+                              <UTooltip
+                                :text="
+                                  feature.apiName
+                                    ? `API: ${feature.apiName} — ${feature.description}`
+                                    : feature.description
+                                "
+                              >
+                                <div class="text-sm truncate">
+                                  {{ feature.name }}
+                                </div>
+                              </UTooltip>
+                              <!-- Status icons -->
+                              <div
+                                class="inline-flex items-center gap-1 flex-shrink-0"
+                              >
                                 <UTooltip
-                                  :text="
-                                    feature.apiName
-                                      ? `API: ${feature.apiName} — ${feature.description}`
-                                      : feature.description
-                                  "
+                                  v-if="getFeatureSupport(feature.id).status?.experimental"
+                                  :text="t('features.experimental')"
                                 >
-                                  <div class="text-sm truncate">
-                                    {{ feature.name }}
-                                  </div>
-                                </UTooltip>
-                                <!-- Status icons -->
-                                <div
-                                  class="inline-flex items-center gap-1 flex-shrink-0"
-                                >
-                                  <UTooltip
-                                    v-if="getFeatureSupport(feature.id).status?.experimental"
-                                    :text="t('features.experimental')"
-                                  >
-                                    <UIcon
-                                      name="i-heroicons-beaker"
-                                      class="w-4 h-4 text-gray-600 dark:text-gray-400"
-                                    />
-                                  </UTooltip>
-                                  <UTooltip
-                                    v-if="
-                                      getFeatureSupport(feature.id).status
-                                        && !getFeatureSupport(feature.id).status?.standard_track
-                                    "
-                                    :text="t('features.nonStandard')"
-                                  >
-                                    <UIcon
-                                      name="i-heroicons-exclamation-triangle"
-                                      class="w-4 h-4 text-gray-600 dark:text-gray-400 translate-y-[0.5px]"
-                                    />
-                                  </UTooltip>
-                                  <UTooltip
-                                    v-if="getFeatureSupport(feature.id).status?.deprecated"
-                                    :text="t('features.deprecated')"
-                                  >
-                                    <UIcon
-                                      name="i-heroicons-x-circle"
-                                      class="w-4 h-4 text-gray-600 dark:text-gray-400"
-                                    />
-                                  </UTooltip>
-                                </div>
-                                <div
-                                  v-if="feature.canIUseId || feature.mdnBcdPath"
-                                  class="inline-flex items-center flex-shrink-0 rounded-md overflow-hidden border border-primary-500/20 bg-primary-50 dark:bg-primary-950/50"
-                                >
-                                  <UTooltip
-                                    v-if="feature.canIUseId"
-                                    :text="t('features.ciuTooltip')"
-                                  >
-                                    <a
-                                      :href="getCanIUseUrl(feature.canIUseId)"
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      :aria-label="
-                                        t('features.viewOnCIU', {
-                                          name: feature.name
-                                        })
-                                      "
-                                      class="px-1 py-px text-xs font-medium text-primary-600 dark:text-primary-400 hover:bg-primary-100 dark:hover:bg-primary-900/50"
-                                    >
-                                      CIU
-                                    </a>
-                                  </UTooltip>
-                                  <div
-                                    v-if="
-                                      feature.canIUseId && feature.mdnBcdPath
-                                    "
-                                    class="w-px self-stretch bg-primary-500/20"
+                                  <UIcon
+                                    name="i-heroicons-beaker"
+                                    class="w-4 h-4 text-gray-600 dark:text-gray-400"
                                   />
-                                  <UTooltip
-                                    v-if="feature.mdnBcdPath"
-                                    :text="t('features.mdnTooltip')"
+                                </UTooltip>
+                                <UTooltip
+                                  v-if="
+                                    getFeatureSupport(feature.id).status
+                                      && !getFeatureSupport(feature.id).status?.standard_track
+                                  "
+                                  :text="t('features.nonStandard')"
+                                >
+                                  <UIcon
+                                    name="i-heroicons-exclamation-triangle"
+                                    class="w-4 h-4 text-gray-600 dark:text-gray-400 translate-y-[0.5px]"
+                                  />
+                                </UTooltip>
+                                <UTooltip
+                                  v-if="getFeatureSupport(feature.id).status?.deprecated"
+                                  :text="t('features.deprecated')"
+                                >
+                                  <UIcon
+                                    name="i-heroicons-x-circle"
+                                    class="w-4 h-4 text-gray-600 dark:text-gray-400"
+                                  />
+                                </UTooltip>
+                              </div>
+                              <div
+                                v-if="feature.canIUseId || feature.mdnBcdPath"
+                                class="inline-flex items-center flex-shrink-0 rounded-md overflow-hidden border border-primary-500/20 bg-primary-50 dark:bg-primary-950/50"
+                              >
+                                <UTooltip
+                                  v-if="feature.canIUseId"
+                                  :text="t('features.ciuTooltip')"
+                                >
+                                  <a
+                                    :href="getCanIUseUrl(feature.canIUseId)"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    :aria-label="
+                                      t('features.viewOnCIU', {
+                                        name: feature.name
+                                      })
+                                    "
+                                    class="px-1 py-px text-xs font-medium text-primary-600 dark:text-primary-400 hover:bg-primary-100 dark:hover:bg-primary-900/50"
                                   >
-                                    <a
-                                      :href="getMdnUrl(feature.id)"
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      :aria-label="
-                                        t('features.viewOnMDN', {
-                                          name: feature.name
-                                        })
-                                      "
-                                      class="px-1 py-px text-xs font-medium text-primary-600 dark:text-primary-400 hover:bg-primary-100 dark:hover:bg-primary-900/50"
-                                    >
-                                      MDN
-                                    </a>
-                                  </UTooltip>
-                                </div>
+                                    CIU
+                                  </a>
+                                </UTooltip>
+                                <div
+                                  v-if="
+                                    feature.canIUseId && feature.mdnBcdPath
+                                  "
+                                  class="w-px self-stretch bg-primary-500/20"
+                                />
+                                <UTooltip
+                                  v-if="feature.mdnBcdPath"
+                                  :text="t('features.mdnTooltip')"
+                                >
+                                  <a
+                                    :href="getMdnUrl(feature.id)"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    :aria-label="
+                                      t('features.viewOnMDN', {
+                                        name: feature.name
+                                      })
+                                    "
+                                    class="px-1 py-px text-xs font-medium text-primary-600 dark:text-primary-400 hover:bg-primary-100 dark:hover:bg-primary-900/50"
+                                  >
+                                    MDN
+                                  </a>
+                                </UTooltip>
                               </div>
                             </div>
-                            <div class="flex-shrink-0 -mt-1">
-                              <UBadge
-                                :color="getSupportBadgeColor(getFeatureSupport(feature.id, browser.id)[browser.id])"
-                                size="sm"
-                              >
-                                {{ getSupportLabel(getFeatureSupport(feature.id, browser.id)[browser.id]) }}
-                              </UBadge>
-                            </div>
+                          </div>
+                          <div class="flex-shrink-0 -mt-1">
+                            <UBadge
+                              :color="getSupportBadgeColor(getFeatureSupport(feature.id, browser.id)[browser.id])"
+                              size="sm"
+                            >
+                              {{ getSupportLabel(getFeatureSupport(feature.id, browser.id)[browser.id]) }}
+                            </UBadge>
                           </div>
                         </div>
-                      </template>
-                    </UAccordion>
-                  </div>
-                </template>
-              </UAccordion>
-            </div>
-          </section>
-        </div>
-      </ClientOnly>
+                      </div>
+                    </template>
+                  </UAccordion>
+                </div>
+              </template>
+            </UAccordion>
+          </div>
+        </section>
+      </div>
     </div>
 
     <UModal

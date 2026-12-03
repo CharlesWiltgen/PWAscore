@@ -265,6 +265,32 @@ export function useBrowserSupport() {
   }
 
   /**
+   * Prime the version state from the build-generated initial payload, so the
+   * first render (SSR and hydration) does not wait for a client load.
+   */
+  const primeBrowserVersions = (versions: BrowserVersions): void => {
+    browserVersions.value = versions
+    versionsLoaded.value = true
+  }
+
+  /**
+   * Prime the default-version support cache from the build-generated payload.
+   * Keys must match baseKey() so columnSupport's default path reads them.
+   */
+  const primeSupport = (
+    features: FeatureInput[],
+    supportById: Record<string, BrowserSupport>
+  ): void => {
+    for (const feature of features) {
+      const support = supportById[feature.id]
+      if (!support) continue
+      supportCache.value[
+        baseKey(feature.id, feature.canIUseId, feature.mdnBcdPath)
+      ] = support
+    }
+  }
+
+  /**
    * Get support data for a feature
    * Returns cached data if available, otherwise returns unknown
    * Call loadSupport() first to populate cache with real data
@@ -417,6 +443,8 @@ export function useBrowserSupport() {
     loadBrowserVersions,
     loadSupportAtVersion,
     getSupportAt,
+    primeBrowserVersions,
+    primeSupport,
     browserVersions,
     isLoading
   }

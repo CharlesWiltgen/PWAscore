@@ -22,14 +22,16 @@ app/
 │   ├── useBrowserSupport.ts     # Browser support data fetching
 │   └── useBrowserScore.ts       # Score calculation logic
 ├── data/
-│   └── pwa-features.json        # PWA features catalog
+│   ├── pwa-features.json        # PWA features catalog
+│   └── initial-compatibility.json # Generated first-paint state
 ├── pages/
 │   └── index.vue                # Homepage
 └── utils/
     └── canIUseLoader.ts         # Same-origin snapshot loader
 
 scripts/
-└── generate-data-snapshots.ts   # Build-time upstream pruner
+├── generate-data-snapshots.ts   # Build-time upstream pruner
+└── generate-initial-state.ts    # First-paint state generator
 ```
 
 ### Browser Support System
@@ -39,14 +41,16 @@ scripts/
 1. PWA features defined in `app/data/pwa-features.json`
 2. CanIUse IDs and MDN BCD paths mapped to each feature
 3. `pnpm run generate-data-snapshots` downloads the pinned caniuse commit and BCD release, prunes them to exactly the referenced data, and writes same-origin `public/data/*.json`; the build fails if any reference does not resolve
-4. The browser fetches those snapshots (versioned, immutable filenames) and `useBrowserSupport` caches them in memory
-5. `useBrowserScore` calculates weighted scores
+4. `pnpm run generate-initial-state` resolves the current-version support and MDN URLs into `app/data/initial-compatibility.json`; the table imports that state so it is prerendered and hydrated without waiting for a client fetch
+5. The browser fetches the versioned snapshots only when the user picks a different browser version; `useBrowserSupport` caches them in memory
+6. `useBrowserScore` calculates weighted scores
 
 **Caching Strategy:**
 
 - Same-origin snapshots whose filenames carry the pinned caniuse commit and BCD version, served with `Cache-Control: immutable`
+- Initial compatibility state is bundled with the page for first paint and hydration
 - In-memory cache for the current session
-- `pnpm run update-caniuse` regenerates the snapshots and score history; the generator refuses to replace an immutable filename with different bytes, so the pin/cache-version segment must move
+- `pnpm run update-caniuse` regenerates the snapshots, initial state, and score history; the build/dev commands run `generate-initial-state --check` and fail if the committed file is stale
 - The weekly live-data workflow checks the mutable caniuse branch separately; runtime never sees it
 
 ### Scoring System
@@ -129,7 +133,8 @@ pnpm run deploy
 
 - Bundle size: ~855 KB gzipped
 - Worker startup: ~39ms
-- Compatibility data: ~27 KiB gzip total, same-origin snapshots
+- Compatibility snapshots: ~27 KiB gzip total, same-origin
+- Initial-state payload: ~4.5 KiB gzip; prerendered table HTML: ~50 KiB gzip
 - Global CDN distribution via Cloudflare
 
 ## Development
@@ -144,7 +149,10 @@ pnpm run dev
 # Regenerate the same-origin compatibility snapshots from upstream
 pnpm run generate-data-snapshots
 
-# Refresh snapshots + score history after a data-pin bump
+# Regenerate the first-paint state from the current snapshots
+pnpm run generate-initial-state
+
+# Refresh snapshots + initial state + score history after a data-pin bump
 pnpm run update-caniuse
 
 # Download the full caniuse payload for scripts/explore.sql only

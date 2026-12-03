@@ -20,7 +20,6 @@ import {
   getBrowserReleaseDates,
   windowMajorLaunchesByDate,
   compareVersions,
-  setSnapshotFetcher,
   type DatedRelease
 } from '../app/utils/canIUseLoader'
 import {
@@ -30,18 +29,12 @@ import {
   type FeatureInput
 } from '../app/composables/useBrowserSupport'
 import { useBrowserScore } from '../app/composables/useBrowserScore'
+import { BROWSER_IDS } from '../app/composables/useVersionedBrowsers'
 import type { PWAFeatureGroup } from '../app/data/pwa-features.schema'
 import type { ScorePoint } from '../app/composables/useBrowserScore'
+import { installSnapshotFileFetcher } from './readSnapshots'
 
 const WINDOW_YEARS = 5
-const BROWSERS: BrowserId[] = [
-  'chrome_android',
-  'firefox_android',
-  'safari_ios',
-  'chrome',
-  'firefox',
-  'safari'
-]
 
 const here = dirname(fileURLToPath(import.meta.url))
 const featuresPath = join(here, '../app/data/pwa-features.json')
@@ -49,20 +42,8 @@ const outPath = join(here, '../app/data/score-history.json')
 const publicDataDir = join(here, '../public/data')
 
 // The loader normally fetches same-origin snapshot URLs; in Node, read the
-// generated files directly. Missing snapshots are a setup error, not a reason
-// to silently fetch third-party data.
-setSnapshotFetcher(async (url) => {
-  const file = join(publicDataDir, url.replace(/^\/data\//, ''))
-  try {
-    return new Response(readFileSync(file), {
-      headers: { 'content-type': 'application/json' }
-    })
-  } catch {
-    throw new Error(
-      `Missing data snapshot ${url}; run pnpm run generate-data-snapshots first`
-    )
-  }
-})
+// generated files directly.
+installSnapshotFileFetcher(publicDataDir)
 
 const featureGroups = JSON.parse(
   readFileSync(featuresPath, 'utf8')
@@ -153,7 +134,7 @@ async function main(): Promise<void> {
   const current = await getBrowserVersions()
 
   const releaseDates = new Map<BrowserId, DatedRelease[]>()
-  for (const browserId of BROWSERS) {
+  for (const browserId of BROWSER_IDS) {
     const releases = await getBrowserReleaseDates(browserId)
     // getBrowserReleaseDates swallows fetch errors and returns [], which would
     // otherwise collapse the series to its trailing point and be committed as
@@ -202,7 +183,7 @@ async function main(): Promise<void> {
   }
 
   const series: Record<string, ScorePoint[]> = {}
-  for (const browserId of BROWSERS) {
+  for (const browserId of BROWSER_IDS) {
     const releases = releaseDates.get(browserId) ?? []
     const windowed = windowMajorLaunchesByDate(releases, anchorDate, WINDOW_YEARS)
     series[browserId] = await seriesForBrowser(

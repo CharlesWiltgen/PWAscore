@@ -16,8 +16,8 @@
     ]
   },
   "scripts": {
-    "build": "pnpm run generate-data-snapshots && node scripts/generate-og-screenshot.mjs && nuxt build",
-    "dev": "pnpm run generate-data-snapshots -- --if-missing && nuxt dev",
+    "build": "pnpm run generate-data-snapshots && pnpm run generate-initial-state -- --check && node scripts/generate-og-screenshot.mjs && nuxt build",
+    "dev": "pnpm run generate-data-snapshots -- --if-missing && pnpm run generate-initial-state -- --check && nuxt dev",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
@@ -27,9 +27,10 @@
     "typecheck": "nuxt typecheck",
     "precommit": "pnpm run lint && pnpm run typecheck",
     "fix": "pnpm run lint:fix",
-    "update-caniuse": "pnpm run generate-data-snapshots && pnpm run generate-score-history",
+    "update-caniuse": "pnpm run generate-data-snapshots && pnpm run generate-initial-state && pnpm run generate-score-history",
     "download-caniuse": "node scripts/download-caniuse.mjs",
     "generate-data-snapshots": "jiti scripts/generate-data-snapshots.ts",
+    "generate-initial-state": "jiti scripts/generate-initial-state.ts",
     "generate-score-history": "jiti scripts/generate-score-history.ts",
     "generate-og": "node scripts/generate-og-screenshot.mjs",
     "deploy": "pnpm build && wrangler deploy --old-asset-ttl 86400",

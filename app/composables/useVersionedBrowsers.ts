@@ -2,6 +2,7 @@ import { ref } from 'vue'
 import type { PWAFeatureGroup } from '../data/pwa-features.schema'
 import type { BrowserId, BrowserSupport, FeatureInput } from './useBrowserSupport'
 import { useBrowserSupport, BRAND_BY_BROWSER } from './useBrowserSupport'
+import type { InitialCompatibility } from '../data/initial-compatibility.schema'
 import { useBrowserScore } from './useBrowserScore'
 import type { BrowserScoreResult, ScorePoint } from './useBrowserScore'
 import {
@@ -19,6 +20,15 @@ type ScoreHistory = {
   series: Partial<Record<BrowserId, ScorePoint[]>>
 }
 const scoreHistory = scoreHistoryData as ScoreHistory
+
+export const BROWSER_IDS: BrowserId[] = [
+  'chrome_android',
+  'firefox_android',
+  'safari_ios',
+  'chrome',
+  'firefox',
+  'safari'
+]
 
 function flattenFeatures(groups: PWAFeatureGroup[]): FeatureInput[] {
   const out: FeatureInput[] = []
@@ -43,6 +53,8 @@ export function useVersionedBrowsers(featureGroups: PWAFeatureGroup[]) {
     loadSupportAtVersion,
     loadMultipleSupport,
     loadBrowserVersions,
+    primeBrowserVersions,
+    primeSupport,
     browserVersions
   } = useBrowserSupport()
   const { calculateBrowserScore } = useBrowserScore()
@@ -55,6 +67,24 @@ export function useVersionedBrowsers(featureGroups: PWAFeatureGroup[]) {
 
   const defaultVersionFor = (browserId: BrowserId): string =>
     browserVersions.value[BRAND_BY_BROWSER[browserId]]
+
+  /**
+   * Hydrate the initial state generated from the build-time snapshots. This
+   * runs during setup on both server and client, so the prerendered table and
+   * its hydration use the same versions, releases, and support values without
+   * waiting for onMounted or a client fetch.
+   */
+  const hydrate = (initial: InitialCompatibility): void => {
+    primeBrowserVersions(initial.browserVersions)
+    selectedVersion.value = Object.fromEntries(
+      BROWSER_IDS.map(id => [
+        id,
+        initial.browserVersions[BRAND_BY_BROWSER[id]]
+      ])
+    ) as Partial<Record<BrowserId, string>>
+    releasesByBrowser.value = initial.releasesByBrowser
+    primeSupport(features, initial.support)
+  }
 
   const init = async (browserIds: BrowserId[]): Promise<void> => {
     await loadBrowserVersions()
@@ -150,6 +180,7 @@ export function useVersionedBrowsers(featureGroups: PWAFeatureGroup[]) {
     releasesByBrowser,
     isVersionLoading,
     defaultVersionFor,
+    hydrate,
     init,
     columnSupport,
     setVersion,

@@ -112,6 +112,11 @@
         "version": "163",
         "releaseDate": "2027-01-12",
         "channel": "beta"
+      },
+      {
+        "version": "164",
+        "releaseDate": "2027-01-26",
+        "channel": "beta"
       }
     ],
     "safari_ios": [
@@ -267,6 +272,11 @@
       {
         "version": "163",
         "releaseDate": "2027-01-12",
+        "channel": "beta"
+      },
+      {
+        "version": "164",
+        "releaseDate": "2027-01-26",
         "channel": "beta"
       }
     ],

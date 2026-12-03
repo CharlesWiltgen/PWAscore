@@ -22,14 +22,14 @@ export const CANIUSE_URL
 export const LIVE_CANIUSE_URL
   = 'https://raw.githubusercontent.com/Fyrd/caniuse/refs/heads/main/fulldata-json/data-2.0.json'
 
-export const MDN_BCD_VERSION = '8.1.10'
+export const MDN_BCD_VERSION = '8.1.12'
 
 export const MDN_BCD_URL
   = `https://cdn.jsdelivr.net/npm/@mdn/browser-compat-data@${MDN_BCD_VERSION}/data.json`
 
 // Cache-version dates for each pinned input. Bump with the pin on refresh.
 export const CACHE_VERSION = '2026-12-03'
-export const MDN_BCD_CACHE_VERSION = '2026-11-20'
+export const MDN_BCD_CACHE_VERSION = '2026-12-03'
 
 // Bump when the pruning shape changes (new fields kept, different keys, etc.).
 export const SNAPSHOT_FORMAT_VERSION = 1

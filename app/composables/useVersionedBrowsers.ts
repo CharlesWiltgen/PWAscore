@@ -1,7 +1,8 @@
 import { ref } from 'vue'
 import type { PWAFeatureGroup } from '../data/pwa-features.schema'
 import type { BrowserId, BrowserSupport, FeatureInput } from './useBrowserSupport'
-import { useBrowserSupport, BRAND_BY_BROWSER } from './useBrowserSupport'
+import { useBrowserSupport } from './useBrowserSupport'
+import { BROWSER_IDS, BRAND_BY_BROWSER } from './browserIds'
 import type { InitialCompatibility } from '../data/initial-compatibility.schema'
 import { useBrowserScore } from './useBrowserScore'
 import type { BrowserScoreResult, ScorePoint } from './useBrowserScore'
@@ -20,15 +21,6 @@ type ScoreHistory = {
   series: Partial<Record<BrowserId, ScorePoint[]>>
 }
 const scoreHistory = scoreHistoryData as ScoreHistory
-
-export const BROWSER_IDS: BrowserId[] = [
-  'chrome_android',
-  'firefox_android',
-  'safari_ios',
-  'chrome',
-  'firefox',
-  'safari'
-]
 
 function flattenFeatures(groups: PWAFeatureGroup[]): FeatureInput[] {
   const out: FeatureInput[] = []

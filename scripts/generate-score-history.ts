@@ -24,12 +24,14 @@ import {
 } from '../app/utils/canIUseLoader'
 import {
   resolveSupport,
-  BRAND_BY_BROWSER,
   type BrowserId,
   type FeatureInput
 } from '../app/composables/useBrowserSupport'
 import { useBrowserScore } from '../app/composables/useBrowserScore'
-import { BROWSER_IDS } from '../app/composables/useVersionedBrowsers'
+import {
+  BROWSER_IDS,
+  BRAND_BY_BROWSER
+} from '../app/composables/browserIds'
 import type { PWAFeatureGroup } from '../app/data/pwa-features.schema'
 import type { ScorePoint } from '../app/composables/useBrowserScore'
 import { installSnapshotFileFetcher } from './readSnapshots'

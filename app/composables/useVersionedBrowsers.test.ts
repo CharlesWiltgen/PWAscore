@@ -1,7 +1,11 @@
 import { describe, expect, test, vi, beforeEach } from 'vitest'
 import type { PWAFeatureGroup } from '../data/pwa-features.schema'
 import type * as CanIUseLoader from '../utils/canIUseLoader'
-import { getBrowserReleases, getMdnBcdSupport } from '../utils/canIUseLoader'
+import {
+  getBrowserReleases,
+  getBrowserVersions,
+  getMdnBcdSupport
+} from '../utils/canIUseLoader'
 import { useVersionedBrowsers } from './useVersionedBrowsers'
 import scoreHistory from '../data/score-history.json'
 
@@ -308,5 +312,7 @@ describe('useVersionedBrowsers — build-time initial state', () => {
     ).toBe('supported')
     expect(vb.columnScores('safari_ios').weighted).toBe(100)
     expect(vi.mocked(getMdnBcdSupport)).not.toHaveBeenCalled()
+    expect(vi.mocked(getBrowserVersions)).not.toHaveBeenCalled()
+    expect(vi.mocked(getBrowserReleases)).not.toHaveBeenCalled()
   })
 })

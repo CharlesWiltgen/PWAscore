@@ -15,6 +15,7 @@ import {
   SupportLevelSchema,
   VersionAnchorSchema
 } from '../schemas/canIUse'
+import { BROWSER_IDS, BRAND_BY_BROWSER } from '../composables/browserIds'
 
 const BrowserSupportSnapshotSchema = v.object({
   chrome_android: SupportLevelSchema,
@@ -74,4 +75,71 @@ export function validateInitialCompatibility(
   // release record is validated per value and the generator only emits the six
   // browser ids.
   return result.output as InitialCompatibility
+}
+
+const SUPPORT_KEYS = [
+  'chrome_android',
+  'firefox_android',
+  'safari_ios',
+  'chrome',
+  'firefox',
+  'safari'
+] as const
+
+export interface InitialFeatureRef {
+  id: string
+  mdnBcdPath?: string
+}
+
+/**
+ * Reject a degraded initial state: missing/empty release lists, a default
+ * version absent from its list, missing support, all-Unknown support, or a
+ * missing MDN URL for an MDN-backed feature. The loader intentionally swallows
+ * upstream failures, so the generator must verify the result before writing.
+ */
+export function assertInitialCompatibilityComplete(
+  state: InitialCompatibility,
+  features: InitialFeatureRef[]
+): void {
+  const problems: string[] = []
+
+  for (const browserId of BROWSER_IDS) {
+    const brand = BRAND_BY_BROWSER[browserId]
+    const releases = state.releasesByBrowser[browserId] ?? []
+    const currentVersion = state.browserVersions[brand]
+    const current = releases.find(release => release.version === currentVersion)
+
+    if (releases.length === 0) {
+      problems.push(`${browserId}: no releases`)
+    } else if (!current) {
+      problems.push(
+        `${browserId}: current version ${currentVersion} missing from releases`
+      )
+    } else if (current.channel !== 'current') {
+      problems.push(
+        `${browserId}: current version ${currentVersion} has channel ${current.channel}`
+      )
+    }
+  }
+
+  for (const feature of features) {
+    const support = state.support[feature.id]
+    if (!support) {
+      problems.push(`${feature.id}: missing support`)
+      continue
+    }
+    if (SUPPORT_KEYS.every(key => support[key] === 'unknown')) {
+      problems.push(`${feature.id}: all support levels are unknown`)
+    }
+    if (feature.mdnBcdPath && !state.mdnUrls[feature.id]) {
+      problems.push(`${feature.id}: missing MDN URL`)
+    }
+  }
+
+  if (problems.length > 0) {
+    throw new Error(
+      'Initial compatibility state is incomplete:\n'
+      + problems.map(problem => `  - ${problem}`).join('\n')
+    )
+  }
 }

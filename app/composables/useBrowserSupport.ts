@@ -14,6 +14,7 @@ import {
   type FeatureStatus
 } from '../utils/canIUseLoader'
 import manualSupportData from '../data/manual-browser-support.json'
+import { BRAND_BY_BROWSER } from './browserIds'
 import { validateManualSupport } from '../data/manual-browser-support.schema'
 
 export type SupportLevel = 'supported' | 'partial' | 'not-supported' | 'unknown'
@@ -81,18 +82,6 @@ const MANUAL_SUPPORT: Record<string, BrowserSupport>
   = normalizeManualSupport(manualSupportData)
 
 type BrandKey = 'chrome' | 'firefox' | 'safari'
-
-export const BRAND_BY_BROWSER: Record<
-  BrowserId,
-  'chrome' | 'firefox' | 'safari'
-> = {
-  chrome: 'chrome',
-  chrome_android: 'chrome',
-  firefox: 'firefox',
-  firefox_android: 'firefox',
-  safari: 'safari',
-  safari_ios: 'safari'
-}
 
 const BROWSER_KEYS = [
   'chrome_android',

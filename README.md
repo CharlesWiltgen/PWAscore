@@ -26,7 +26,10 @@ app/
 ├── pages/
 │   └── index.vue                # Homepage
 └── utils/
-    └── canIUseLoader.ts         # CanIUse data loader with edge caching
+    └── canIUseLoader.ts         # Same-origin snapshot loader
+
+scripts/
+└── generate-data-snapshots.ts   # Build-time upstream pruner
 ```
 
 ### Browser Support System
@@ -34,16 +37,16 @@ app/
 **Data Flow:**
 
 1. PWA features defined in `app/data/pwa-features.json`
-2. CanIUse IDs mapped to each feature
-3. Data fetched from GitHub and cached at Cloudflare edge
-4. `useBrowserSupport` composable manages caching and lookup
+2. CanIUse IDs and MDN BCD paths mapped to each feature
+3. `pnpm run generate-data-snapshots` downloads the pinned upstream payloads, prunes them to exactly the referenced data, and writes same-origin `public/data/*.json`; the build fails if any reference does not resolve
+4. The browser fetches those snapshots (versioned, immutable filenames) and `useBrowserSupport` caches them in memory
 5. `useBrowserScore` calculates weighted scores
 
 **Caching Strategy:**
 
-- Cloudflare Cache API for production (1-day TTL)
-- In-memory cache for development
-- Version-based cache invalidation
+- Same-origin snapshots, pinned by filename with `Cache-Control: immutable`
+- In-memory cache for the current session
+- `pnpm run update-caniuse` regenerates the snapshots and score history; the generator refuses to replace an immutable filename with different bytes, so the version segment must move
 
 ### Scoring System
 
@@ -104,7 +107,7 @@ Status data sourced from [MDN Browser Compatibility Data](https://github.com/mdn
 - Firefox / Firefox for Android: newest shipped BCD release
 - Safari / Safari for iOS: newest shipped BCD release
 
-Versions stay current through the pinned BCD release and the live CanIUse feed.
+Versions stay current through the pinned BCD/caniuse snapshots, regenerated on each data refresh.
 
 ## Features
 
@@ -114,7 +117,8 @@ Meta-click (⌘ on Mac, Windows key on Windows) on any feature group to see all 
 
 ## Deployment
 
-Deploys to Cloudflare Workers via Wrangler:
+Deploys to Cloudflare Workers via Wrangler. The build fetches the pinned
+upstream data and generates the snapshots first, so it needs network access:
 
 ```bash
 pnpm run deploy
@@ -124,7 +128,7 @@ pnpm run deploy
 
 - Bundle size: ~855 KB gzipped
 - Worker startup: ~39ms
-- Edge caching: 1-day TTL
+- Compatibility data: ~27 KiB gzip total, same-origin snapshots
 - Global CDN distribution via Cloudflare
 
 ## Development
@@ -133,8 +137,17 @@ pnpm run deploy
 # Install dependencies
 pnpm install
 
-# Start dev server (localhost:3000)
+# Start dev server (localhost:3000); generates snapshots on first run
 pnpm run dev
+
+# Regenerate the same-origin compatibility snapshots from upstream
+pnpm run generate-data-snapshots
+
+# Refresh snapshots + score history after a data-pin bump
+pnpm run update-caniuse
+
+# Download the full caniuse payload for scripts/explore.sql only
+pnpm run download-caniuse
 
 # Type check
 pnpm run typecheck

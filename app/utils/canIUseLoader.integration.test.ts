@@ -1,18 +1,16 @@
 import { describe, expect, test } from 'vitest'
 import { usePWAFeatures } from '../composables/usePWAFeatures'
-import { MDN_BCD_URL } from './canIUseLoader'
+import {
+  CANIUSE_URL,
+  MDN_BCD_URL,
+  UNIVERSALLY_SUPPORTED_FEATURES
+} from './compatibilityData'
 import overridesData from '../data/bcd-release-overrides.json'
 import { validateBcdReleaseOverrides } from '../data/bcd-release-overrides.schema'
 
 const runIntegration = (globalThis as {
   process?: { env: Record<string, string | undefined> }
 }).process?.env?.RUN_INTEGRATION
-
-const CANIUSE_URL
-  = 'https://raw.githubusercontent.com/Fyrd/caniuse/refs/heads/main/fulldata-json/data-2.0.json'
-
-// Special cases that are handled in code (see canIUseLoader.ts:12)
-const UNIVERSALLY_SUPPORTED_FEATURES = ['web-app-manifest']
 
 // The live-caniuse check is network-dependent; the default suite must stay
 // offline-deterministic (PWAscore-3o4). Run it explicitly with:

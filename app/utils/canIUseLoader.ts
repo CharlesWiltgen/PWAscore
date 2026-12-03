@@ -1,6 +1,10 @@
 /**
- * CanIUse data loader and parser
- * Loads browser compatibility data from GitHub with edge caching
+ * CanIUse data loader and parser.
+ *
+ * Runtime reads only the build-generated same-origin snapshots; the full
+ * upstream payloads are build inputs (scripts/generate-data-snapshots.ts).
+ * The snapshot fetcher is injectable so Node build scripts can read the
+ * generated files from disk while the browser fetches them over HTTP.
  */
 
 import type { SupportLevel, BrowserId } from '../composables/useBrowserSupport'
@@ -15,12 +19,11 @@ import {
   validateBcdReleaseOverrides,
   type BcdReleaseOverrides
 } from '../data/bcd-release-overrides.schema'
-
-/**
- * Features that are universally supported but not in CanIUse data-2.0.json
- * These features exist in features-json but are missing from the main data file
- */
-const UNIVERSALLY_SUPPORTED_FEATURES = ['web-app-manifest'] as const
+import {
+  CANIUSE_SNAPSHOT_URL,
+  MDN_BCD_SNAPSHOT_URL,
+  UNIVERSALLY_SUPPORTED_FEATURES
+} from './compatibilityData'
 
 // Use Valibot-inferred type for CanIUse data
 type CanIUseData = ValidatedCanIUseData
@@ -31,22 +34,24 @@ export interface BrowserVersions {
   safari: string
 }
 
-// GitHub URL for CanIUse data
-const CANIUSE_URL
-  = 'https://raw.githubusercontent.com/Fyrd/caniuse/refs/heads/main/fulldata-json/data-2.0.json'
+type SnapshotFetcher = (url: string) => Promise<Response>
 
-// Cache version - update this to force cache refresh
-const CACHE_VERSION = '2026-11-20'
+// The browser fetches the same-origin files; generate-score-history.ts
+// overrides this with a filesystem reader before it calls any loader function.
+let snapshotFetcher: SnapshotFetcher = url => fetch(url)
+
+/** @internal Build-script/test hook. */
+export function setSnapshotFetcher(fetcher: SnapshotFetcher): void {
+  snapshotFetcher = fetcher
+}
 
 // In-memory cache
 let canIUseData: CanIUseData | null = null
 let loadingPromise: Promise<CanIUseData> | null = null
 
 /**
- * Load CanIUse data from GitHub with Cache API
- * Uses Cloudflare Cache API to store compressed data at the edge
- * Cache TTL: 1 day (86400 seconds)
- * Prevents concurrent fetches by using a loading promise
+ * Load the pruned CanIUse snapshot.
+ * Prevents concurrent fetches by sharing a loading promise.
  */
 async function loadCanIUseData(): Promise<CanIUseData> {
   // Return cached data if available in memory
@@ -62,76 +67,12 @@ async function loadCanIUseData(): Promise<CanIUseData> {
   // Create the loading promise
   const promise = (async (): Promise<CanIUseData> => {
     try {
-      // Use Cache API on server-side in production (Cloudflare Workers)
-      if (
-        import.meta.server
-        // @ts-expect-error - Cloudflare Workers specific properties
-          && import.meta.prod
-          && typeof caches !== 'undefined'
-      ) {
-        // @ts-expect-error - Cloudflare Workers cache API
-        const cache = caches.default
-        const cacheKey = new Request(
-          `https://pwascore-cache/caniuse/${CACHE_VERSION}`
-        )
-
-        let response = await cache.match(cacheKey)
-
-        if (!response) {
-          console.log('[CanIUse] Cache miss - fetching from GitHub')
-
-          // Fetch from GitHub (already compressed via gzip)
-          response = await fetch(CANIUSE_URL, {
-            headers: {
-              'Accept-Encoding': 'gzip, br'
-            }
-          })
-
-          if (!response.ok) {
-            throw new Error(`Failed to load CanIUse data: ${response.status}`)
-          }
-
-          // Cache for 1 day
-          const headers = new Headers(response.headers)
-          headers.set('Cache-Control', 'public, max-age=86400')
-
-          const cachedResponse = new Response(response.body, {
-            status: response.status,
-            statusText: response.statusText,
-            headers
-          })
-
-          // Store in cache
-          await cache.put(cacheKey, cachedResponse.clone())
-          response = cachedResponse
-
-          console.log('[CanIUse] Data cached at edge')
-        } else {
-          console.log('[CanIUse] Cache hit - using cached data')
-        }
-
-        const rawData = await response.json()
-
-        // Validate CanIUse data structure
-        const validationResult = safeParseCanIUseData(rawData)
-        if (!validationResult.success) {
-          console.error('[CanIUse] Validation failed:', validationResult.error)
-          throw new Error(
-            `CanIUse data validation failed: ${validationResult.error}`
-          )
-        }
-
-        // TypeScript: data is guaranteed to be defined after success check
-        const data = validationResult.data!
-        canIUseData = data // Assign immediately to prevent race condition
-        return data
-      }
-
-      // Development or client-side fallback - fetch directly from GitHub
-      const response = await fetch(CANIUSE_URL)
+      const response = await snapshotFetcher(CANIUSE_SNAPSHOT_URL)
 
       if (!response.ok) {
-        throw new Error(`Failed to load CanIUse data: ${response.status}`)
+        throw new Error(
+          `Failed to load CanIUse snapshot ${CANIUSE_SNAPSHOT_URL}: ${response.status}`
+        )
       }
 
       const rawData = await response.json()
@@ -359,9 +300,7 @@ export async function getCanIUseSupport(
 }> {
   try {
     // Special case: Some features are universally supported but not in data-2.0.json
-    if (
-      (UNIVERSALLY_SUPPORTED_FEATURES as readonly string[]).includes(canIUseId)
-    ) {
+    if (UNIVERSALLY_SUPPORTED_FEATURES.includes(canIUseId)) {
       return {
         chrome_android: 'supported',
         firefox_android: 'supported',
@@ -378,11 +317,7 @@ export async function getCanIUseSupport(
     const featureData = data.data[canIUseId]
     if (!featureData) {
       // Only log if not a known special case (to reduce console noise)
-      if (
-        !(UNIVERSALLY_SUPPORTED_FEATURES as readonly string[]).includes(
-          canIUseId
-        )
-      ) {
+      if (!UNIVERSALLY_SUPPORTED_FEATURES.includes(canIUseId)) {
         console.log(`CanIUse feature not found: ${canIUseId}`)
       }
       return {
@@ -481,15 +416,6 @@ interface MdnBcdFeature {
   [key: string]: unknown
 }
 
-// MDN BCD CDN URL. Exported as the single source of truth for the live guard in
-// canIUseLoader.integration.test.ts, so bumping the pin cannot silently leave a
-// release override behind.
-export const MDN_BCD_URL
-  = 'https://cdn.jsdelivr.net/npm/@mdn/browser-compat-data@8.1.10/data.json'
-
-// Cache version for MDN BCD
-const MDN_BCD_CACHE_VERSION = '2026-11-20'
-
 // Shipped-but-unpublished releases, applied on top of whatever BCD reports
 // (see data/bcd-release-overrides.json). A malformed file degrades to
 // upstream-only data rather than emptying every release list; the validator
@@ -517,10 +443,8 @@ export function clearCaches(): void {
 }
 
 /**
- * Load MDN Browser Compatibility Data from CDN
- * Uses Cloudflare Cache API to store at the edge
- * Cache TTL: 1 day (86400 seconds)
- * Prevents concurrent fetches by using a loading promise
+ * Load the pruned MDN BCD snapshot.
+ * Prevents concurrent fetches by sharing a loading promise.
  */
 async function loadMdnBcdData(): Promise<unknown> {
   if (mdnBcdData) {
@@ -534,60 +458,12 @@ async function loadMdnBcdData(): Promise<unknown> {
 
   const promise = (async () => {
     try {
-      // Use Cache API on server-side in production (Cloudflare Workers)
-      if (
-        import.meta.server
-        // @ts-expect-error - Cloudflare Workers specific properties
-          && import.meta.prod
-          && typeof caches !== 'undefined'
-      ) {
-        // @ts-expect-error - Cloudflare Workers cache API
-        const cache = caches.default
-        const cacheKey = new Request(
-          `https://pwascore-cache/mdn-bcd/${MDN_BCD_CACHE_VERSION}`
-        )
-
-        let response = await cache.match(cacheKey)
-
-        if (!response) {
-          console.log('[MDN BCD] Cache miss - fetching from CDN')
-
-          // Fetch from CDN
-          response = await fetch(MDN_BCD_URL)
-
-          if (!response.ok) {
-            throw new Error(`Failed to load MDN BCD data: ${response.status}`)
-          }
-
-          // Cache for 1 day
-          const headers = new Headers(response.headers)
-          headers.set('Cache-Control', 'public, max-age=86400')
-
-          const cachedResponse = new Response(response.body, {
-            status: response.status,
-            statusText: response.statusText,
-            headers
-          })
-
-          // Store in cache
-          await cache.put(cacheKey, cachedResponse.clone())
-          response = cachedResponse
-
-          console.log('[MDN BCD] Data cached at edge')
-        } else {
-          console.log('[MDN BCD] Cache hit - using cached data')
-        }
-
-        const data = await response.json()
-        mdnBcdData = data // Assign immediately to prevent race condition
-        return data
-      }
-
-      // Development or client-side fallback - fetch directly from CDN
-      const response = await fetch(MDN_BCD_URL)
+      const response = await snapshotFetcher(MDN_BCD_SNAPSHOT_URL)
 
       if (!response.ok) {
-        throw new Error(`Failed to load MDN BCD data: ${response.status}`)
+        throw new Error(
+          `Failed to load MDN BCD snapshot ${MDN_BCD_SNAPSHOT_URL}: ${response.status}`
+        )
       }
 
       const data = await response.json()

@@ -1,3 +1,4 @@
+/// <reference types="node" />
 /**
  * Build-time generator for the score-over-time sparkline.
  *
@@ -8,7 +9,8 @@
  * and scoring (calculateBrowserScore) via jiti, so precomputed scores match what
  * the app would compute live — no drift.
  *
- * Run: pnpm generate-score-history   (re-run after pnpm update-caniuse)
+ * Run after pnpm run generate-data-snapshots:
+ *   pnpm generate-score-history
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -18,6 +20,7 @@ import {
   getBrowserReleaseDates,
   windowMajorLaunchesByDate,
   compareVersions,
+  setSnapshotFetcher,
   type DatedRelease
 } from '../app/utils/canIUseLoader'
 import {
@@ -43,6 +46,23 @@ const BROWSERS: BrowserId[] = [
 const here = dirname(fileURLToPath(import.meta.url))
 const featuresPath = join(here, '../app/data/pwa-features.json')
 const outPath = join(here, '../app/data/score-history.json')
+const publicDataDir = join(here, '../public/data')
+
+// The loader normally fetches same-origin snapshot URLs; in Node, read the
+// generated files directly. Missing snapshots are a setup error, not a reason
+// to silently fetch third-party data.
+setSnapshotFetcher(async (url) => {
+  const file = join(publicDataDir, url.replace(/^\/data\//, ''))
+  try {
+    return new Response(readFileSync(file), {
+      headers: { 'content-type': 'application/json' }
+    })
+  } catch {
+    throw new Error(
+      `Missing data snapshot ${url}; run pnpm run generate-data-snapshots first`
+    )
+  }
+})
 
 const featureGroups = JSON.parse(
   readFileSync(featuresPath, 'utf8')

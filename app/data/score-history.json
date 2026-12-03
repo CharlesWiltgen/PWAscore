@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-20T19:09:16.090Z",
+  "generatedAt": "2026-12-03T17:06:26.455Z",
   "years": 5,
-  "domainStart": "2021-11-20",
-  "domainEnd": "2026-11-20",
+  "domainStart": "2021-12-03",
+  "domainEnd": "2026-12-03",
   "series": {
     "chrome_android": [
       {
         "version": "96",
-        "releaseDate": "2021-11-20",
+        "releaseDate": "2021-12-03",
         "weighted": 94
       },
       {
@@ -317,14 +317,14 @@
       },
       {
         "version": "158",
-        "releaseDate": "2026-11-20",
+        "releaseDate": "2026-12-03",
         "weighted": 96
       }
     ],
     "firefox_android": [
       {
         "version": "94",
-        "releaseDate": "2021-11-20",
+        "releaseDate": "2021-12-03",
         "weighted": 84
       },
       {
@@ -654,14 +654,19 @@
       },
       {
         "version": "160",
-        "releaseDate": "2026-11-20",
+        "releaseDate": "2026-11-10",
+        "weighted": 89
+      },
+      {
+        "version": "161",
+        "releaseDate": "2026-12-03",
         "weighted": 89
       }
     ],
     "safari_ios": [
       {
         "version": "15.1",
-        "releaseDate": "2021-11-20",
+        "releaseDate": "2021-12-03",
         "weighted": 72
       },
       {
@@ -691,14 +696,14 @@
       },
       {
         "version": "27.2",
-        "releaseDate": "2026-11-20",
+        "releaseDate": "2026-12-03",
         "weighted": 88
       }
     ],
     "chrome": [
       {
         "version": "96",
-        "releaseDate": "2021-11-20",
+        "releaseDate": "2021-12-03",
         "weighted": 99
       },
       {
@@ -1008,14 +1013,14 @@
       },
       {
         "version": "158",
-        "releaseDate": "2026-11-20",
+        "releaseDate": "2026-12-03",
         "weighted": 100
       }
     ],
     "firefox": [
       {
         "version": "94",
-        "releaseDate": "2021-11-20",
+        "releaseDate": "2021-12-03",
         "weighted": 73
       },
       {
@@ -1345,14 +1350,19 @@
       },
       {
         "version": "160",
-        "releaseDate": "2026-11-20",
+        "releaseDate": "2026-11-10",
+        "weighted": 80
+      },
+      {
+        "version": "161",
+        "releaseDate": "2026-12-03",
         "weighted": 80
       }
     ],
     "safari": [
       {
         "version": "15.1",
-        "releaseDate": "2021-11-20",
+        "releaseDate": "2021-12-03",
         "weighted": 64
       },
       {
@@ -1382,7 +1392,7 @@
       },
       {
         "version": "27.2",
-        "releaseDate": "2026-11-20",
+        "releaseDate": "2026-12-03",
         "weighted": 90
       }
     ]

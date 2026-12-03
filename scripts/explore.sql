@@ -12,8 +12,8 @@
 --
 -- PREREQUISITES
 --   • BCD ships with the @mdn/browser-compat-data devDependency (pnpm install).
---   • caniuse is gitignored — fetch it first:  node scripts/download-caniuse.mjs
---     (or `pnpm update-caniuse`). Sections C/D error until it exists.
+--   • caniuse is gitignored — fetch it first:  pnpm run download-caniuse.
+--     Sections C/D error until it exists.
 --   • Baseline status is NOT available: it lives in the `web-features` package,
 --     which this project does not depend on. BCD only carries
 --     experimental / standard_track / deprecated (see Section B).

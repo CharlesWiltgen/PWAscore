@@ -7,9 +7,14 @@ import {
   getBrowserReleases,
   getBrowserReleaseDates,
   getMdnBcdSupport,
-  windowMajorLaunchesByDate,
-  MDN_BCD_URL
+  windowMajorLaunchesByDate
 } from './canIUseLoader'
+import {
+  CANIUSE_SNAPSHOT_URL,
+  CANIUSE_URL,
+  MDN_BCD_SNAPSHOT_URL,
+  MDN_BCD_URL
+} from './compatibilityData'
 import type { DatedRelease } from './canIUseLoader'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -88,10 +93,10 @@ function stubFixtureFetch(): void {
     'fetch',
     vi.fn(async (input: unknown) => {
       const url = String(input)
-      if (url.includes('raw.githubusercontent.com/Fyrd/caniuse')) {
+      if (url === CANIUSE_SNAPSHOT_URL) {
         return { ok: true, json: async () => caniuseFixture }
       }
-      if (url.includes('jsdelivr')) {
+      if (url === MDN_BCD_SNAPSHOT_URL) {
         return { ok: true, json: async () => mdnBcdFixture }
       }
       throw new Error(`Unexpected fetch in unit tests: ${url}`)
@@ -123,6 +128,43 @@ describe('BCD pin', () => {
   })
 })
 
+describe('snapshot transport', () => {
+  test('loads only the same-origin pruned snapshots', async () => {
+    const urls: string[] = []
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: unknown) => {
+        const url = String(input)
+        urls.push(url)
+        if (url === CANIUSE_SNAPSHOT_URL) {
+          return { ok: true, json: async () => caniuseFixture }
+        }
+        if (url === MDN_BCD_SNAPSHOT_URL) {
+          return { ok: true, json: async () => mdnBcdFixture }
+        }
+        throw new Error(`Unexpected fetch: ${url}`)
+      })
+    )
+
+    await getBrowserVersions()
+
+    expect(urls).toContain(CANIUSE_SNAPSHOT_URL)
+    expect(urls).toContain(MDN_BCD_SNAPSHOT_URL)
+    expect(
+      urls.some(
+        url =>
+          url.includes('raw.githubusercontent.com')
+          || url.includes('jsdelivr')
+      )
+    ).toBe(false)
+  })
+
+  test('upstream URLs stay distinct from the snapshots', () => {
+    expect(CANIUSE_URL).not.toBe(CANIUSE_SNAPSHOT_URL)
+    expect(MDN_BCD_URL).not.toBe(MDN_BCD_SNAPSHOT_URL)
+  })
+})
+
 describe('getBrowserVersions', () => {
   test('should return current browser versions', async () => {
     const versions = await getBrowserVersions()
@@ -151,7 +193,7 @@ describe('getBrowserVersions', () => {
       'fetch',
       vi.fn(async (input: unknown) => {
         const url = String(input)
-        if (url.includes('Fyrd/caniuse')) {
+        if (url === CANIUSE_SNAPSHOT_URL) {
           return { ok: true, json: async () => caniuseFixture }
         }
         return {
@@ -210,7 +252,7 @@ describe('getBrowserVersions', () => {
       'fetch',
       vi.fn(async (input: unknown) => {
         const url = String(input)
-        if (url.includes('Fyrd/caniuse')) {
+        if (url === CANIUSE_SNAPSHOT_URL) {
           return { ok: true, json: async () => caniuse27 }
         }
         return {
@@ -246,7 +288,7 @@ describe('getBrowserVersions', () => {
       'fetch',
       vi.fn(async (input: unknown) => {
         const url = String(input)
-        if (url.includes('Fyrd/caniuse')) {
+        if (url === CANIUSE_SNAPSHOT_URL) {
           return { ok: true, json: async () => caniuse28 }
         }
         return {

@@ -32,6 +32,16 @@ export default defineNuxtConfig({
     }
   },
 
+  // Generated data snapshots are content-named; the version segment changes
+  // whenever the bytes do (the generator refuses an in-place overwrite).
+  routeRules: {
+    '/data/**': {
+      headers: {
+        'cache-control': 'public, max-age=31536000, immutable'
+      }
+    }
+  },
+
   compatibilityDate: '2026-09-08',
 
   nitro: {

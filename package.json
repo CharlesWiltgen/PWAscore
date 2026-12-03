@@ -16,8 +16,8 @@
     ]
   },
   "scripts": {
-    "build": "node scripts/generate-og-screenshot.mjs && nuxt build",
-    "dev": "nuxt dev",
+    "build": "pnpm run generate-data-snapshots && node scripts/generate-og-screenshot.mjs && nuxt build",
+    "dev": "pnpm run generate-data-snapshots -- --if-missing && nuxt dev",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
@@ -27,7 +27,9 @@
     "typecheck": "nuxt typecheck",
     "precommit": "pnpm run lint && pnpm run typecheck",
     "fix": "pnpm run lint:fix",
-    "update-caniuse": "node scripts/download-caniuse.mjs && pnpm run generate-score-history",
+    "update-caniuse": "pnpm run generate-data-snapshots && pnpm run generate-score-history",
+    "download-caniuse": "node scripts/download-caniuse.mjs",
+    "generate-data-snapshots": "jiti scripts/generate-data-snapshots.ts",
     "generate-score-history": "jiti scripts/generate-score-history.ts",
     "generate-og": "node scripts/generate-og-screenshot.mjs",
     "deploy": "pnpm build && wrangler deploy --old-asset-ttl 86400",

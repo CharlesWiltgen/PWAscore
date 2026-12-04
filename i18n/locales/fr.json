@@ -2,8 +2,8 @@
   "site": {
     "name": "PWAscore",
     "title": "PWAscore - Fiches d\u2019évaluation PWA des navigateurs",
-    "description": "Comparez les capacités des Progressive Web Apps sur les navigateurs mobiles populaires. Découvrez quels navigateurs prennent le mieux en charge les fonctionnalités PWA.",
-    "ogImageAlt": "PWAscore - Comparez la prise en charge PWA entre navigateurs mobiles"
+    "description": "Comparez les capacités des Progressive Web Apps sur les navigateurs mobiles et de bureau populaires. Découvrez quels navigateurs prennent le mieux en charge les fonctionnalités PWA.",
+    "ogImageAlt": "PWAscore - Comparez la prise en charge PWA entre navigateurs mobiles et de bureau"
   },
   "banner": {
     "reportIssuesAt": "Signalez les problèmes sur",

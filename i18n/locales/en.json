@@ -2,8 +2,8 @@
   "site": {
     "name": "PWAscore",
     "title": "PWAscore - PWA Browser Scorecards",
-    "description": "Compare Progressive Web App capabilities across popular mobile browsers. See which browsers best support PWA features like Service Workers, Web App Manifest, and more.",
-    "ogImageAlt": "PWAscore - Compare PWA support across mobile browsers"
+    "description": "Compare Progressive Web App capabilities across popular mobile and desktop browsers. See which browsers best support PWA features like Service Workers, Web App Manifest, and more.",
+    "ogImageAlt": "PWAscore - Compare PWA support across mobile and desktop browsers"
   },
   "banner": {
     "reportIssuesAt": "Please report issues at",

@@ -1,5 +1,5 @@
 export default `
-PWAscore fournit des comparaisons objectives et basées sur les données des capacités des Progressive Web Apps (PWA) sur les navigateurs mobiles populaires (et bientôt de bureau).
+PWAscore fournit des comparaisons objectives et basées sur les données des capacités des Progressive Web Apps (PWA) sur les navigateurs mobiles et de bureau populaires.
 
 ## Pourquoi
 
@@ -7,7 +7,7 @@ J\u2019ai créé cet outil pour combler un vide informationnel. Plutôt que de s
 
 ## Quoi
 
-PWAscore évalue les navigateurs sur plus de 200 fonctionnalités PWA, notamment :
+PWAscore évalue les navigateurs sur 163 fonctionnalités PWA, notamment :
 
 - **Installation et cycle de vie** — Invites d\u2019installation, mode autonome, service workers
 - **Intégration matérielle** — Caméra, géolocalisation, capteurs, accès au système de fichiers

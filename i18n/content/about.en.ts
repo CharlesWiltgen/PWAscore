@@ -1,5 +1,5 @@
 export default `
-PWAscore provides objective, data-driven comparisons of Progressive Web App (PWA) capabilities across popular mobile (and soon, desktop) browsers.
+PWAscore provides objective, data-driven comparisons of Progressive Web App (PWA) capabilities across popular mobile and desktop browsers.
 
 ## Why
 
@@ -7,7 +7,7 @@ I built this to scratch an itch and fill an informational vacuum. Instead of rel
 
 ## What
 
-PWAscore evaluates browsers across 200+ PWA features, including:
+PWAscore evaluates browsers across 163 PWA features, including:
 
 - **Installation & Lifecycle** — App install prompts, standalone mode, service workers
 - **Device Integration** — Camera, geolocation, sensors, file system access

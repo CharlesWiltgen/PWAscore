@@ -1,6 +1,7 @@
 /**
  * Generate Open Graph social sharing image from homepage screenshot
- * - Launches dev server
+ * - Launches dev server on a dedicated port (3001 by default, override with
+ *   OG_SCREENSHOT_PORT) so another project's dev server on 3000 cannot block it
  * - Takes 1024px width screenshot
  * - Resizes to 1200px width and crops top 630px
  * - Saves to public/og-image.png
@@ -14,9 +15,14 @@ import puppeteer from 'puppeteer-core'
 import sharp from 'sharp'
 
 const OUTPUT_PATH = join(process.cwd(), 'public', 'og-image.png')
-const DEV_SERVER_URL = 'http://localhost:3000'
+const DEV_SERVER_PORT = Number(process.env.OG_SCREENSHOT_PORT || 3001)
+if (!Number.isInteger(DEV_SERVER_PORT) || DEV_SERVER_PORT < 1 || DEV_SERVER_PORT > 65535) {
+  throw new Error(
+    `Invalid OG_SCREENSHOT_PORT: ${process.env.OG_SCREENSHOT_PORT} (expected 1-65535)`
+  )
+}
+const DEV_SERVER_URL = `http://localhost:${DEV_SERVER_PORT}`
 const DEV_SERVER_ORIGIN = new URL(DEV_SERVER_URL)
-const DEV_SERVER_PORT = Number(DEV_SERVER_ORIGIN.port)
 const OG_IMAGE_WIDTH = 1200
 const OG_IMAGE_HEIGHT = 630
 
@@ -73,7 +79,13 @@ async function startDevServer() {
   const server = spawn('pnpm', ['run', 'dev'], {
     detached: true,
     stdio: 'pipe',
-    env: { ...process.env, NUXT_DEVTOOLS_ENABLED: 'false' }
+    // Nuxt reads NUXT_PORT before its default 3000; passing --port through
+    // `pnpm run dev -- --port` does not work because pnpm forwards the bare `--`.
+    env: {
+      ...process.env,
+      NUXT_PORT: String(DEV_SERVER_PORT),
+      NUXT_DEVTOOLS_ENABLED: 'false'
+    }
   })
 
   return new Promise((resolve, reject) => {
@@ -87,7 +99,7 @@ async function startDevServer() {
       // readiness banner only means "a dev server started". Trust it only when
       // it names our port — otherwise the port was taken after the pre-flight
       // check and this run would photograph a server it does not own. The
-      // banner may colour the URL, but the colour codes wrap `localhost:3000`
+      // banner may colour the URL, but the colour codes wrap the localhost port
       // rather than split it, so a plain substring test is exact about the port.
       const advertised = (() => {
         const named = output.match(/Local:\s+(https?:\/\/\S+)/)?.[1]
